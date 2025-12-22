@@ -2,7 +2,7 @@
 // versions:
 // - protoc-gen-go-grpc v1.6.0
 // - protoc             v6.31.1
-// source: api/proto/catalog.proto
+// source: catalog.proto
 
 package catalog
 
@@ -123,5 +123,5 @@ var CatalogService_ServiceDesc = grpc.ServiceDesc{
 		},
 	},
 	Streams:  []grpc.StreamDesc{},
-	Metadata: "api/proto/catalog.proto",
+	Metadata: "catalog.proto",
 }

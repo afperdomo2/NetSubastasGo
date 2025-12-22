@@ -1,0 +1,25 @@
+syntax = "proto3";
+
+package bidding;
+
+option go_package = "github.com/afperdomo2/netsubastas/api/bidding";
+
+// BiddingService define el servicio de pujas
+service BiddingService {
+  // El usuario envía una puja
+  rpc PlaceBid(BidRequest) returns (BidResponse) {}
+}
+
+// Lo que enviamos: detalles de la puja
+message BidRequest {
+  string product_id = 1;
+  string user_id    = 2;
+  double amount     = 3;
+}
+
+// Lo que recibimos: resultado de la puja
+message BidResponse {
+  bool   success         = 1;
+  string message         = 2;
+  double new_highest_bid = 3;
+}
