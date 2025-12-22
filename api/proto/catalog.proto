@@ -1,0 +1,25 @@
+syntax = "proto3";
+
+package catalog;
+
+// Esto es necesario para que Go sepa dónde generar el código
+option go_package = "github.com/afperdomo2/netsubastas/api/catalog";
+
+// Definición del servicio
+service CatalogService {
+  // Una función que recibe un ID y devuelve los detalles del producto
+  rpc GetProduct(GetProductRequest) returns (ProductResponse) {}
+}
+
+// Lo que enviamos: solo el ID del producto
+message GetProductRequest {
+  string product_id = 1;
+}
+
+// Lo que recibimos: datos del producto
+message ProductResponse {
+  string id            = 1;
+  string name          = 2;
+  double current_price = 3;
+  bool   is_active     = 4;
+}
