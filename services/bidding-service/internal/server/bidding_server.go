@@ -3,6 +3,7 @@ package server
 import (
 	"afperdomo2/go/netsubastas/api/bidding"
 	"afperdomo2/go/netsubastas/services/bidding-service/internal/client"
+	"afperdomo2/go/netsubastas/services/bidding-service/internal/kafka"
 	"context"
 	"errors"
 	"fmt"
@@ -16,6 +17,7 @@ type BiddingServer struct {
 	bidding.UnimplementedBiddingServiceServer
 	RedisClient   *redis.Client
 	CatalogClient *client.CatalogClient
+	KafkaProducer *kafka.KafkaProducer
 }
 
 func (s *BiddingServer) PlaceBid(ctx context.Context, req *bidding.BidRequest) (*bidding.BidResponse, error) {
@@ -43,8 +45,15 @@ func (s *BiddingServer) PlaceBid(ctx context.Context, req *bidding.BidRequest) (
 		}, nil
 	}
 
-	// 3. TODO: Publicar evento en Kafka (pendiente)
-	fmt.Printf("Puja exitosa de %f por el producto %s\n", req.GetAmount(), req.GetProductId())
+	// 3. Publicar evento en Kafka
+	go func() {
+		err := s.KafkaProducer.PublishBid(context.Background(), req.GetProductId(), req.GetAmount())
+		if err != nil {
+			fmt.Printf("❌ Error publicando la puja en Kafka: %v\n", err)
+		} else {
+			fmt.Printf("✅ Puja publicada en Kafka para el producto %s: %.2f\n", req.GetProductId(), req.GetAmount())
+		}
+	}()
 
 	return &bidding.BidResponse{
 		Success:       true,

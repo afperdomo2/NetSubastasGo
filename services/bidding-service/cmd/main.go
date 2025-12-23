@@ -3,6 +3,7 @@ package main
 import (
 	"afperdomo2/go/netsubastas/api/bidding"
 	"afperdomo2/go/netsubastas/services/bidding-service/internal/client"
+	"afperdomo2/go/netsubastas/services/bidding-service/internal/kafka"
 	"afperdomo2/go/netsubastas/services/bidding-service/internal/redis"
 	"afperdomo2/go/netsubastas/services/bidding-service/internal/server"
 	"log"
@@ -20,11 +21,18 @@ func main() {
 		panic("❌ Error al cargar el archivo .env")
 	}
 
+	// Imprimir una variable de entorno, por ejemplo, el puerto gRPC
+	log.Printf("KAFKA_BROKERS: %s", os.Getenv("KAFKA_BROKERS"))
+
 	// 2. Redis
 	rdb := redis.InitRedis()
 
 	// 3. Cliente de Catalog Service
 	catClient := client.NewCatalogClient(os.Getenv("CATALOG_SERVICE_ADDR"))
+
+	// 4. Inicializar Kafka Producer
+	kProducer := kafka.InitProducer()
+	defer kProducer.Writer.Close() // Cerrar el escritor de Kafka al finalizar
 
 	// 4. Crear el listener TCP (el puerto donde vivirá el servicio)
 	port := os.Getenv("GRPC_PORT")
@@ -40,6 +48,7 @@ func main() {
 	bidding.RegisterBiddingServiceServer(grpcServer, &server.BiddingServer{
 		RedisClient:   rdb,
 		CatalogClient: catClient,
+		KafkaProducer: kProducer,
 	})
 	log.Printf("✅ Bidding Service corriendo en el puerto %s...", port)
 	reflection.Register(grpcServer)

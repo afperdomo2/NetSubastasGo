@@ -15,7 +15,7 @@ func SetHighestBid(ctx context.Context, rdb *redis.Client, productID string, amo
 	// ARGV[1] es el nuevo monto de la puja
 	script := `
 		local currentBid = redis.call("GET", KEYS[1])
-		if not currentBid or tonumber(amount) > tonumber(currentBid) then
+		if not currentBid or tonumber(ARGV[1]) > tonumber(currentBid) then
 			redis.call("SET", KEYS[1], ARGV[1])
 			return 1
 		else
