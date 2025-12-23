@@ -9,6 +9,9 @@ option go_package = "github.com/afperdomo2/netsubastas/api/catalog";
 service CatalogService {
   // Una función que recibe un ID y devuelve los detalles del producto
   rpc GetProduct(GetProductRequest) returns (ProductResponse) {}
+
+  // Función para listar todos los productos
+  rpc ListProducts(ListProductsRequest) returns (ListProductsResponse) {}
 }
 
 // Lo que enviamos: solo el ID del producto
@@ -22,4 +25,13 @@ message ProductResponse {
   string name          = 2;
   double current_price = 3;
   bool   is_active     = 4;
+}
+
+// Respuesta para listar productos
+message ListProductsRequest {}
+
+// Respuesta que contiene una lista de productos
+message ListProductsResponse {
+  // 'repeated' es el equivalente a un array o slice en Go
+  repeated ProductResponse products = 1;
 }

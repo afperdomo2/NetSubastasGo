@@ -36,3 +36,28 @@ func (s *CatalogServer) GetProduct(ctx context.Context, req *catalog.GetProductR
 		IsActive:     product.IsActive,
 	}, nil
 }
+
+// Implementación de ListProducts
+func (s *CatalogServer) ListProducts(ctx context.Context, req *catalog.ListProductsRequest) (*catalog.ListProductsResponse, error) {
+	var products []models.Product
+
+	// Buscamos solo los productos activos
+	if err := s.DB.Where("is_active = ?", true).Find(&products).Error; err != nil {
+		return nil, err
+	}
+
+	// Convertimos los modelos de GORM (DB) al formato de gRPC
+	var grpcProducts []*catalog.ProductResponse
+	for _, product := range products {
+		grpcProducts = append(grpcProducts, &catalog.ProductResponse{
+			Id:           fmt.Sprintf("%d", product.ID),
+			Name:         product.Name,
+			CurrentPrice: product.CurrentPrice,
+			IsActive:     product.IsActive,
+		})
+	}
+
+	return &catalog.ListProductsResponse{
+		Products: grpcProducts,
+	}, nil
+}

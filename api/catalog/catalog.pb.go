@@ -135,6 +135,89 @@ func (x *ProductResponse) GetIsActive() bool {
 	return false
 }
 
+// Respuesta para listar productos
+type ListProductsRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *ListProductsRequest) Reset() {
+	*x = ListProductsRequest{}
+	mi := &file_catalog_proto_msgTypes[2]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ListProductsRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ListProductsRequest) ProtoMessage() {}
+
+func (x *ListProductsRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_catalog_proto_msgTypes[2]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ListProductsRequest.ProtoReflect.Descriptor instead.
+func (*ListProductsRequest) Descriptor() ([]byte, []int) {
+	return file_catalog_proto_rawDescGZIP(), []int{2}
+}
+
+// Respuesta que contiene una lista de productos
+type ListProductsResponse struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// 'repeated' es el equivalente a un array o slice en Go
+	Products      []*ProductResponse `protobuf:"bytes,1,rep,name=products,proto3" json:"products,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *ListProductsResponse) Reset() {
+	*x = ListProductsResponse{}
+	mi := &file_catalog_proto_msgTypes[3]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ListProductsResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ListProductsResponse) ProtoMessage() {}
+
+func (x *ListProductsResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_catalog_proto_msgTypes[3]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ListProductsResponse.ProtoReflect.Descriptor instead.
+func (*ListProductsResponse) Descriptor() ([]byte, []int) {
+	return file_catalog_proto_rawDescGZIP(), []int{3}
+}
+
+func (x *ListProductsResponse) GetProducts() []*ProductResponse {
+	if x != nil {
+		return x.Products
+	}
+	return nil
+}
+
 var File_catalog_proto protoreflect.FileDescriptor
 
 const file_catalog_proto_rawDesc = "" +
@@ -147,10 +230,14 @@ const file_catalog_proto_rawDesc = "" +
 	"\x02id\x18\x01 \x01(\tR\x02id\x12\x12\n" +
 	"\x04name\x18\x02 \x01(\tR\x04name\x12#\n" +
 	"\rcurrent_price\x18\x03 \x01(\x01R\fcurrentPrice\x12\x1b\n" +
-	"\tis_active\x18\x04 \x01(\bR\bisActive2V\n" +
+	"\tis_active\x18\x04 \x01(\bR\bisActive\"\x15\n" +
+	"\x13ListProductsRequest\"L\n" +
+	"\x14ListProductsResponse\x124\n" +
+	"\bproducts\x18\x01 \x03(\v2\x18.catalog.ProductResponseR\bproducts2\xa5\x01\n" +
 	"\x0eCatalogService\x12D\n" +
 	"\n" +
-	"GetProduct\x12\x1a.catalog.GetProductRequest\x1a\x18.catalog.ProductResponse\"\x00B/Z-github.com/afperdomo2/netsubastas/api/catalogb\x06proto3"
+	"GetProduct\x12\x1a.catalog.GetProductRequest\x1a\x18.catalog.ProductResponse\"\x00\x12M\n" +
+	"\fListProducts\x12\x1c.catalog.ListProductsRequest\x1a\x1d.catalog.ListProductsResponse\"\x00B/Z-github.com/afperdomo2/netsubastas/api/catalogb\x06proto3"
 
 var (
 	file_catalog_proto_rawDescOnce sync.Once
@@ -164,19 +251,24 @@ func file_catalog_proto_rawDescGZIP() []byte {
 	return file_catalog_proto_rawDescData
 }
 
-var file_catalog_proto_msgTypes = make([]protoimpl.MessageInfo, 2)
+var file_catalog_proto_msgTypes = make([]protoimpl.MessageInfo, 4)
 var file_catalog_proto_goTypes = []any{
-	(*GetProductRequest)(nil), // 0: catalog.GetProductRequest
-	(*ProductResponse)(nil),   // 1: catalog.ProductResponse
+	(*GetProductRequest)(nil),    // 0: catalog.GetProductRequest
+	(*ProductResponse)(nil),      // 1: catalog.ProductResponse
+	(*ListProductsRequest)(nil),  // 2: catalog.ListProductsRequest
+	(*ListProductsResponse)(nil), // 3: catalog.ListProductsResponse
 }
 var file_catalog_proto_depIdxs = []int32{
-	0, // 0: catalog.CatalogService.GetProduct:input_type -> catalog.GetProductRequest
-	1, // 1: catalog.CatalogService.GetProduct:output_type -> catalog.ProductResponse
-	1, // [1:2] is the sub-list for method output_type
-	0, // [0:1] is the sub-list for method input_type
-	0, // [0:0] is the sub-list for extension type_name
-	0, // [0:0] is the sub-list for extension extendee
-	0, // [0:0] is the sub-list for field type_name
+	1, // 0: catalog.ListProductsResponse.products:type_name -> catalog.ProductResponse
+	0, // 1: catalog.CatalogService.GetProduct:input_type -> catalog.GetProductRequest
+	2, // 2: catalog.CatalogService.ListProducts:input_type -> catalog.ListProductsRequest
+	1, // 3: catalog.CatalogService.GetProduct:output_type -> catalog.ProductResponse
+	3, // 4: catalog.CatalogService.ListProducts:output_type -> catalog.ListProductsResponse
+	3, // [3:5] is the sub-list for method output_type
+	1, // [1:3] is the sub-list for method input_type
+	1, // [1:1] is the sub-list for extension type_name
+	1, // [1:1] is the sub-list for extension extendee
+	0, // [0:1] is the sub-list for field type_name
 }
 
 func init() { file_catalog_proto_init() }
@@ -190,7 +282,7 @@ func file_catalog_proto_init() {
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_catalog_proto_rawDesc), len(file_catalog_proto_rawDesc)),
 			NumEnums:      0,
-			NumMessages:   2,
+			NumMessages:   4,
 			NumExtensions: 0,
 			NumServices:   1,
 		},

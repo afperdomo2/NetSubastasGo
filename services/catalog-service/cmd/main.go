@@ -14,31 +14,31 @@ import (
 )
 
 func main() {
-	godotenv.Load()
-	if err := godotenv.Load(); err != nil {
+	// 1. Cargar variables de entorno
+	if err := godotenv.Load("../.env"); err != nil {
 		panic("❌ Error al cargar el archivo .env")
 	}
 
-	// 1. Inicializar DB
+	// 2. Inicializar DB
 	db := repository.InitDB()
 	repository.SeedProducts(db) // Ejecutar Semillas (Agrega esta línea)
 
-	// 2. Crear el listener TCP (el puerto donde vivirá el servicio)
+	// 3. Crear el listener TCP (el puerto donde vivirá el servicio)
 	port := os.Getenv("GRPC_PORT")
 	list, err := net.Listen("tcp", ":"+port)
 	if err != nil {
 		log.Fatalf("❌ Error al crear el listener en el puerto %s: %v", port, err)
 	}
 
-	// 3. Crear el servidor gRPC
+	// 4. Crear el servidor gRPC
 	grpcServer := grpc.NewServer()
 
-	// 4. Registrar nuestro servicio implementado
+	// 5. Registrar nuestro servicio implementado
 	catalog.RegisterCatalogServiceServer(grpcServer, &server.CatalogServer{DB: db})
 	log.Printf("✅ Catalog Service corriendo en el puerto %s...", port)
 	reflection.Register(grpcServer)
 
-	// 5. Iniciar el servidor gRPC
+	// 6. Iniciar el servidor gRPC
 	if err := grpcServer.Serve(list); err != nil {
 		log.Fatalf("❌ Error al iniciar el servidor gRPC: %v", err)
 	}
