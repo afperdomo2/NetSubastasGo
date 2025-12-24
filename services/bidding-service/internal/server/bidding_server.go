@@ -49,9 +49,9 @@ func (s *BiddingServer) PlaceBid(ctx context.Context, req *bidding.BidRequest) (
 	go func() {
 		err := s.KafkaProducer.PublishBid(context.Background(), req.GetProductId(), req.GetAmount())
 		if err != nil {
-			fmt.Printf("❌ Error publicando la puja en Kafka: %v\n", err)
+			fmt.Printf("[ERROR] ❌ Fallo al publicar puja en Kafka: %v\n", err)
 		} else {
-			fmt.Printf("✅ Puja publicada en Kafka para el producto %s: %.2f\n", req.GetProductId(), req.GetAmount())
+			fmt.Printf("[SUCCESS] ✅ Puja publicada exitosamente en Kafka para producto %s: %.2f\n", req.GetProductId(), req.GetAmount())
 		}
 	}()
 

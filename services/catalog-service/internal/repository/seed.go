@@ -12,7 +12,7 @@ func SeedProducts(db *gorm.DB) {
 	var count int64
 	db.Model(&models.Product{}).Count(&count)
 	if count > 0 {
-		log.Println("La base de datos ya tiene datos, saltando el seeding...")
+		log.Println("[INFO] ℹ️ Base de datos ya contiene datos, omitiendo seeding")
 		return
 	}
 
@@ -43,8 +43,8 @@ func SeedProducts(db *gorm.DB) {
 
 	// 3. Insertar en la DB
 	if err := db.Create(&products).Error; err != nil {
-		log.Fatalf("Error al insertar semillas: %v", err)
+		log.Fatalf("[ERROR] ❌ Fallo al insertar datos de prueba: %v", err)
 	}
 
-	log.Println("¡Semillas insertadas con éxito!")
+	log.Println("[SUCCESS] ✅ Datos de prueba insertados exitosamente")
 }

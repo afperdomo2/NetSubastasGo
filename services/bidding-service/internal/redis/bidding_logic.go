@@ -28,7 +28,7 @@ func SetHighestBid(ctx context.Context, rdb *redis.Client, productID string, amo
 	// ARGV[1] -> amount (150.50)
 	result, err := rdb.Eval(ctx, script, []string{key}, amount).Int()
 	if err != nil {
-		return false, fmt.Errorf("❌ Error ejecutando script: %v", err)
+		return false, fmt.Errorf("[ERROR] ❌ Fallo al ejecutar script en Redis: %v", err)
 	}
 
 	// Si el script retorna 1, la puja fue aceptada

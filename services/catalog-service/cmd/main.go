@@ -17,7 +17,7 @@ import (
 func main() {
 	// 1. Cargar variables de entorno
 	if err := godotenv.Load("../.env"); err != nil {
-		panic("❌ Error al cargar el archivo .env")
+		panic("[ERROR] ❌ Fallo al cargar el archivo .env: configuración requerida no disponible")
 	}
 
 	// 2. Inicializar DB
@@ -31,7 +31,7 @@ func main() {
 	port := os.Getenv("GRPC_PORT")
 	list, err := net.Listen("tcp", ":"+port)
 	if err != nil {
-		log.Fatalf("❌ Error al crear el listener en el puerto %s: %v", port, err)
+		log.Fatalf("[ERROR] ❌ Fallo al crear listener TCP en puerto %s: %v", port, err)
 	}
 
 	// 5. Crear el servidor gRPC
@@ -39,11 +39,11 @@ func main() {
 
 	// 6. Registrar nuestro servicio implementado
 	catalog.RegisterCatalogServiceServer(grpcServer, &server.CatalogServer{DB: db})
-	log.Printf("🚀 Catalog Service run on port %s...", port)
+	log.Printf("[INFO] 🚀 Servicio de Catálogo iniciado en puerto %s", port)
 	reflection.Register(grpcServer)
 
 	// 7. Iniciar el servidor gRPC
 	if err := grpcServer.Serve(list); err != nil {
-		log.Fatalf("❌ Error al iniciar el servidor gRPC: %v", err)
+		log.Fatalf("[ERROR] ❌ Fallo al iniciar servidor gRPC: %v", err)
 	}
 }

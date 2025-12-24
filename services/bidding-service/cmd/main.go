@@ -18,11 +18,8 @@ import (
 func main() {
 	// 1. Cargar variables de entorno
 	if err := godotenv.Load("../.env"); err != nil {
-		panic("❌ Error al cargar el archivo .env")
+		panic("[ERROR] ❌ Fallo al cargar el archivo .env: configuración requerida no disponible")
 	}
-
-	// Imprimir una variable de entorno, por ejemplo, el puerto gRPC
-	log.Printf("KAFKA_BROKERS: %s", os.Getenv("KAFKA_BROKERS"))
 
 	// 2. Redis
 	rdb := redis.InitRedis()
@@ -38,7 +35,7 @@ func main() {
 	port := os.Getenv("GRPC_PORT")
 	list, err := net.Listen("tcp", ":"+port)
 	if err != nil {
-		log.Fatalf("❌ Error al crear el listener en el puerto %s: %v", port, err)
+		log.Fatalf("[ERROR] ❌ Fallo al crear listener TCP en puerto %s: %v", port, err)
 	}
 
 	// 5. Crear el servidor gRPC
@@ -50,11 +47,11 @@ func main() {
 		CatalogClient: catClient,
 		KafkaProducer: kProducer,
 	})
-	log.Printf("🚀 Bidding Service run on port %s...", port)
+	log.Printf("[INFO] 🚀 Servicio de Pujas iniciado en puerto %s", port)
 	reflection.Register(grpcServer)
 
 	// 7. Iniciar el servidor gRPC
 	if err := grpcServer.Serve(list); err != nil {
-		log.Fatalf("❌ Error al iniciar el servidor gRPC: %v", err)
+		log.Fatalf("[ERROR] ❌ Fallo al iniciar servidor gRPC: %v", err)
 	}
 }

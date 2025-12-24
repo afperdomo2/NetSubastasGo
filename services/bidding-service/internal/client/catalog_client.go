@@ -17,7 +17,7 @@ func NewCatalogClient(addr string) *CatalogClient {
 	// Establecemos conexión con el servicio de catálogo
 	conn, err := grpc.NewClient(addr, grpc.WithTransportCredentials(insecure.NewCredentials()))
 	if err != nil {
-		panic("❌ No se pudo conectar al Catalog Service: " + err.Error())
+		panic("[ERROR] ❌ Fallo al conectar con el Servicio de Catálogo: " + err.Error())
 	}
 
 	return &CatalogClient{

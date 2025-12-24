@@ -23,7 +23,7 @@ func InitDB() *gorm.DB {
 	// Conectar a la base de datos
 	db, err := gorm.Open(postgres.Open(dsn), &gorm.Config{})
 	if err != nil {
-		log.Fatal("❌ Error al conectar con la base de datos:", err)
+		log.Fatal("[ERROR] ❌ Fallo al conectar con la base de datos:", err)
 	}
 
 	// Migrar el esquema de la base de datos

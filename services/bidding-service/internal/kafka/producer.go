@@ -37,11 +37,11 @@ func InitProducer() *KafkaProducer {
 		}
 		err = conn.CreateTopics(topicConfig)
 		if err != nil {
-			log.Printf("❌ Error creando el topic en Kafka (puede que ya exista): %v", err)
+			log.Printf("[WARN] ⚠️ Fallo al crear topic en Kafka (posiblemente ya existe): %v", err)
 		}
 	}
 
-	log.Println("📨 [kafka] Producer iniciado...")
+	log.Println("[INFO] 📨 Productor Kafka iniciado correctamente")
 
 	writer := &kafka.Writer{
 		Addr:         kafka.TCP(brokers...),
@@ -77,7 +77,7 @@ func (p *KafkaProducer) PublishBid(ctx context.Context, productID string, amount
 		Value: messageBytes,
 	})
 	if err != nil {
-		log.Printf("❌ Error publicando en Kafka: %v", err)
+		log.Printf("[ERROR] ❌ Fallo al publicar mensaje en Kafka: %v", err)
 	}
 	return err
 }
