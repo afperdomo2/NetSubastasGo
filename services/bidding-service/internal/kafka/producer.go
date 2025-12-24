@@ -41,6 +41,8 @@ func InitProducer() *KafkaProducer {
 		}
 	}
 
+	log.Println("📨 [kafka] Producer iniciado...")
+
 	writer := &kafka.Writer{
 		Addr:         kafka.TCP(brokers...),
 		Topic:        topic,

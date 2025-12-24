@@ -23,8 +23,8 @@ services:
     image: apache/kafka:4.1.1
     container_name: netsubastasgo-kafka
     ports:
-      - "9092:9092"  # Puerto interno para otros contenedores
-      - "9093:9093"  # Puerto externo para clientes en el host
+      - "9092:9092" # Puerto interno para otros contenedores
+      - "9093:9093" # Puerto externo para clientes en el host
     environment:
       - KAFKA_PROCESS_ROLES=broker,controller
       - KAFKA_CONTROLLER_LISTENER_NAMES=CONTROLLER
@@ -52,5 +52,5 @@ services:
       - kafka
 
 networks:
-  default:
-    name: netsubastasgo-network
+  netsubastasgo-network:
+    driver: bridge
