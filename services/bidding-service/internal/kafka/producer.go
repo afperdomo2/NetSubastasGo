@@ -6,6 +6,7 @@ import (
 	"log"
 	"os"
 	"strings"
+	"time"
 
 	"github.com/segmentio/kafka-go"
 )
@@ -22,12 +23,36 @@ type KafkaProducer struct {
 // InitProducer inicializa y devuelve un productor de Kafka
 func InitProducer() *KafkaProducer {
 	brokers := strings.Split(os.Getenv("KAFKA_BROKERS"), ",")
+	topic := "bid-events"
+
+	// Crear el topic manualmente al inicio
+	conn, err := kafka.Dial("tcp", brokers[0])
+	if err == nil {
+		defer conn.Close()
+
+		topicConfig := kafka.TopicConfig{
+			Topic:             topic,
+			NumPartitions:     1,
+			ReplicationFactor: 1,
+		}
+		err = conn.CreateTopics(topicConfig)
+		if err != nil {
+			log.Printf("❌ Error creando el topic en Kafka (puede que ya exista): %v", err)
+		}
+	}
 
 	writer := &kafka.Writer{
-		Addr:                   kafka.TCP(brokers...),
-		Topic:                  "bid-events",
-		Balancer:               &kafka.LeastBytes{},
-		AllowAutoTopicCreation: true,
+		Addr:         kafka.TCP(brokers...),
+		Topic:        topic,
+		Balancer:     &kafka.Hash{},    // Balanceo basado en la clave (ProductID)
+		MaxAttempts:  10,               // Más intentos para superar parpadeos de red
+		RequiredAcks: kafka.RequireAll, // Garantiza que todos los brokers recibieron la puja
+
+		// Optimización de confiabilidad
+		WriteTimeout: 10 * time.Second, // Tiempo de espera para escribir mensajes
+		ReadTimeout:  10 * time.Second, // Tiempo de espera para leer respuestas
+
+		AllowAutoTopicCreation: false, // En producción, mejor que el tópico esté pre-creado
 	}
 
 	return &KafkaProducer{Writer: writer}

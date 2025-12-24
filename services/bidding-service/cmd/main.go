@@ -50,7 +50,7 @@ func main() {
 		CatalogClient: catClient,
 		KafkaProducer: kProducer,
 	})
-	log.Printf("✅ Bidding Service corriendo en el puerto %s...", port)
+	log.Printf("🚀 Bidding Service run on port %s...", port)
 	reflection.Register(grpcServer)
 
 	// 7. Iniciar el servidor gRPC

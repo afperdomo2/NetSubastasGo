@@ -35,7 +35,7 @@ func main() {
 
 	// 5. Registrar nuestro servicio implementado
 	catalog.RegisterCatalogServiceServer(grpcServer, &server.CatalogServer{DB: db})
-	log.Printf("✅ Catalog Service corriendo en el puerto %s...", port)
+	log.Printf("🚀 Catalog Service run on port %s...", port)
 	reflection.Register(grpcServer)
 
 	// 6. Iniciar el servidor gRPC
