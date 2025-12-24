@@ -226,6 +226,165 @@ func (x *ListProductsResponse) GetProducts() []*ProductResponse {
 	return nil
 }
 
+// Mensaje para el historial de un producto
+type GetProductHistoryRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	ProductId     string                 `protobuf:"bytes,1,opt,name=product_id,json=productId,proto3" json:"product_id,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *GetProductHistoryRequest) Reset() {
+	*x = GetProductHistoryRequest{}
+	mi := &file_catalog_proto_msgTypes[4]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *GetProductHistoryRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*GetProductHistoryRequest) ProtoMessage() {}
+
+func (x *GetProductHistoryRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_catalog_proto_msgTypes[4]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use GetProductHistoryRequest.ProtoReflect.Descriptor instead.
+func (*GetProductHistoryRequest) Descriptor() ([]byte, []int) {
+	return file_catalog_proto_rawDescGZIP(), []int{4}
+}
+
+func (x *GetProductHistoryRequest) GetProductId() string {
+	if x != nil {
+		return x.ProductId
+	}
+	return ""
+}
+
+// Respuesta con el historial de pujas
+type GetProductHistoryResponse struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Bids          []*BidHistoryResponse  `protobuf:"bytes,1,rep,name=bids,proto3" json:"bids,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *GetProductHistoryResponse) Reset() {
+	*x = GetProductHistoryResponse{}
+	mi := &file_catalog_proto_msgTypes[5]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *GetProductHistoryResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*GetProductHistoryResponse) ProtoMessage() {}
+
+func (x *GetProductHistoryResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_catalog_proto_msgTypes[5]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use GetProductHistoryResponse.ProtoReflect.Descriptor instead.
+func (*GetProductHistoryResponse) Descriptor() ([]byte, []int) {
+	return file_catalog_proto_rawDescGZIP(), []int{5}
+}
+
+func (x *GetProductHistoryResponse) GetBids() []*BidHistoryResponse {
+	if x != nil {
+		return x.Bids
+	}
+	return nil
+}
+
+// Detalles de cada puja en el historial
+type BidHistoryResponse struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	UserId        string                 `protobuf:"bytes,1,opt,name=user_id,json=userId,proto3" json:"user_id,omitempty"`
+	UserName      string                 `protobuf:"bytes,2,opt,name=user_name,json=userName,proto3" json:"user_name,omitempty"`
+	Amount        float64                `protobuf:"fixed64,3,opt,name=amount,proto3" json:"amount,omitempty"`
+	CreatedAt     string                 `protobuf:"bytes,4,opt,name=created_at,json=createdAt,proto3" json:"created_at,omitempty"` // Para mostrar hace cuánto tiempo fue la puja
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *BidHistoryResponse) Reset() {
+	*x = BidHistoryResponse{}
+	mi := &file_catalog_proto_msgTypes[6]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *BidHistoryResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*BidHistoryResponse) ProtoMessage() {}
+
+func (x *BidHistoryResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_catalog_proto_msgTypes[6]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use BidHistoryResponse.ProtoReflect.Descriptor instead.
+func (*BidHistoryResponse) Descriptor() ([]byte, []int) {
+	return file_catalog_proto_rawDescGZIP(), []int{6}
+}
+
+func (x *BidHistoryResponse) GetUserId() string {
+	if x != nil {
+		return x.UserId
+	}
+	return ""
+}
+
+func (x *BidHistoryResponse) GetUserName() string {
+	if x != nil {
+		return x.UserName
+	}
+	return ""
+}
+
+func (x *BidHistoryResponse) GetAmount() float64 {
+	if x != nil {
+		return x.Amount
+	}
+	return 0
+}
+
+func (x *BidHistoryResponse) GetCreatedAt() string {
+	if x != nil {
+		return x.CreatedAt
+	}
+	return ""
+}
+
 var File_catalog_proto protoreflect.FileDescriptor
 
 const file_catalog_proto_rawDesc = "" +
@@ -243,10 +402,22 @@ const file_catalog_proto_rawDesc = "" +
 	"lastBidder\"\x15\n" +
 	"\x13ListProductsRequest\"L\n" +
 	"\x14ListProductsResponse\x124\n" +
-	"\bproducts\x18\x01 \x03(\v2\x18.catalog.ProductResponseR\bproducts2\xa5\x01\n" +
+	"\bproducts\x18\x01 \x03(\v2\x18.catalog.ProductResponseR\bproducts\"9\n" +
+	"\x18GetProductHistoryRequest\x12\x1d\n" +
+	"\n" +
+	"product_id\x18\x01 \x01(\tR\tproductId\"L\n" +
+	"\x19GetProductHistoryResponse\x12/\n" +
+	"\x04bids\x18\x01 \x03(\v2\x1b.catalog.BidHistoryResponseR\x04bids\"\x81\x01\n" +
+	"\x12BidHistoryResponse\x12\x17\n" +
+	"\auser_id\x18\x01 \x01(\tR\x06userId\x12\x1b\n" +
+	"\tuser_name\x18\x02 \x01(\tR\buserName\x12\x16\n" +
+	"\x06amount\x18\x03 \x01(\x01R\x06amount\x12\x1d\n" +
+	"\n" +
+	"created_at\x18\x04 \x01(\tR\tcreatedAt2\x83\x02\n" +
 	"\x0eCatalogService\x12D\n" +
 	"\n" +
-	"GetProduct\x12\x1a.catalog.GetProductRequest\x1a\x18.catalog.ProductResponse\"\x00\x12M\n" +
+	"GetProduct\x12\x1a.catalog.GetProductRequest\x1a\x18.catalog.ProductResponse\"\x00\x12\\\n" +
+	"\x11GetProductHistory\x12!.catalog.GetProductHistoryRequest\x1a\".catalog.GetProductHistoryResponse\"\x00\x12M\n" +
 	"\fListProducts\x12\x1c.catalog.ListProductsRequest\x1a\x1d.catalog.ListProductsResponse\"\x00B/Z-github.com/afperdomo2/netsubastas/api/catalogb\x06proto3"
 
 var (
@@ -261,24 +432,30 @@ func file_catalog_proto_rawDescGZIP() []byte {
 	return file_catalog_proto_rawDescData
 }
 
-var file_catalog_proto_msgTypes = make([]protoimpl.MessageInfo, 4)
+var file_catalog_proto_msgTypes = make([]protoimpl.MessageInfo, 7)
 var file_catalog_proto_goTypes = []any{
-	(*GetProductRequest)(nil),    // 0: catalog.GetProductRequest
-	(*ProductResponse)(nil),      // 1: catalog.ProductResponse
-	(*ListProductsRequest)(nil),  // 2: catalog.ListProductsRequest
-	(*ListProductsResponse)(nil), // 3: catalog.ListProductsResponse
+	(*GetProductRequest)(nil),         // 0: catalog.GetProductRequest
+	(*ProductResponse)(nil),           // 1: catalog.ProductResponse
+	(*ListProductsRequest)(nil),       // 2: catalog.ListProductsRequest
+	(*ListProductsResponse)(nil),      // 3: catalog.ListProductsResponse
+	(*GetProductHistoryRequest)(nil),  // 4: catalog.GetProductHistoryRequest
+	(*GetProductHistoryResponse)(nil), // 5: catalog.GetProductHistoryResponse
+	(*BidHistoryResponse)(nil),        // 6: catalog.BidHistoryResponse
 }
 var file_catalog_proto_depIdxs = []int32{
 	1, // 0: catalog.ListProductsResponse.products:type_name -> catalog.ProductResponse
-	0, // 1: catalog.CatalogService.GetProduct:input_type -> catalog.GetProductRequest
-	2, // 2: catalog.CatalogService.ListProducts:input_type -> catalog.ListProductsRequest
-	1, // 3: catalog.CatalogService.GetProduct:output_type -> catalog.ProductResponse
-	3, // 4: catalog.CatalogService.ListProducts:output_type -> catalog.ListProductsResponse
-	3, // [3:5] is the sub-list for method output_type
-	1, // [1:3] is the sub-list for method input_type
-	1, // [1:1] is the sub-list for extension type_name
-	1, // [1:1] is the sub-list for extension extendee
-	0, // [0:1] is the sub-list for field type_name
+	6, // 1: catalog.GetProductHistoryResponse.bids:type_name -> catalog.BidHistoryResponse
+	0, // 2: catalog.CatalogService.GetProduct:input_type -> catalog.GetProductRequest
+	4, // 3: catalog.CatalogService.GetProductHistory:input_type -> catalog.GetProductHistoryRequest
+	2, // 4: catalog.CatalogService.ListProducts:input_type -> catalog.ListProductsRequest
+	1, // 5: catalog.CatalogService.GetProduct:output_type -> catalog.ProductResponse
+	5, // 6: catalog.CatalogService.GetProductHistory:output_type -> catalog.GetProductHistoryResponse
+	3, // 7: catalog.CatalogService.ListProducts:output_type -> catalog.ListProductsResponse
+	5, // [5:8] is the sub-list for method output_type
+	2, // [2:5] is the sub-list for method input_type
+	2, // [2:2] is the sub-list for extension type_name
+	2, // [2:2] is the sub-list for extension extendee
+	0, // [0:2] is the sub-list for field type_name
 }
 
 func init() { file_catalog_proto_init() }
@@ -292,7 +469,7 @@ func file_catalog_proto_init() {
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_catalog_proto_rawDesc), len(file_catalog_proto_rawDesc)),
 			NumEnums:      0,
-			NumMessages:   4,
+			NumMessages:   7,
 			NumExtensions: 0,
 			NumServices:   1,
 		},

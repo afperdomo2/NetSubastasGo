@@ -61,3 +61,27 @@ func (s *CatalogServer) ListProducts(ctx context.Context, req *catalog.ListProdu
 		Products: grpcProducts,
 	}, nil
 }
+
+// GetProductHistory obtiene el historial de pujas de un producto específico
+func (s *CatalogServer) GetProductHistory(ctx context.Context, req *catalog.GetProductHistoryRequest) (*catalog.GetProductHistoryResponse, error) {
+	var history []models.BidHistory
+
+	// Buscamos las pujas del producto, ordenadas de la más reciente a la más antigua
+	err := s.DB.Where("product_id = ?", req.ProductId).Order("created_at desc").Find(&history).Error
+	if err != nil {
+		return nil, err
+	}
+
+	var grpcBids []*catalog.BidHistoryResponse
+	for _, bid := range history {
+		grpcBids = append(grpcBids, &catalog.BidHistoryResponse{
+			UserId:    bid.UserID,
+			UserName:  bid.UserName,
+			Amount:    bid.Amount,
+			CreatedAt: bid.CreatedAt.Format("2006-01-02 15:04:05"),
+		})
+	}
+	return &catalog.GetProductHistoryResponse{
+		Bids: grpcBids,
+	}, nil
+}

@@ -57,6 +57,7 @@ func main() {
 	r := gin.Default()
 
 	// Rutas
+	r.GET("/products/:id/bids", h.GetProductHistory)
 	r.GET("/products", h.GetProducts)
 	r.POST("/bid", h.PlaceBid)
 

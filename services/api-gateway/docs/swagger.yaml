@@ -9,6 +9,25 @@ definitions:
       success:
         type: boolean
     type: object
+  catalog.BidHistoryResponse:
+    properties:
+      amount:
+        type: number
+      created_at:
+        description: Para mostrar hace cuánto tiempo fue la puja
+        type: string
+      user_id:
+        type: string
+      user_name:
+        type: string
+    type: object
+  catalog.GetProductHistoryResponse:
+    properties:
+      bids:
+        items:
+          $ref: '#/definitions/catalog.BidHistoryResponse'
+        type: array
+    type: object
   catalog.ProductResponse:
     properties:
       current_price:
@@ -107,6 +126,33 @@ paths:
               type: string
             type: object
       summary: Listar productos
+      tags:
+      - products
+  /products/{id}/bids:
+    get:
+      consumes:
+      - application/json
+      description: Obtiene el historial de pujas para un producto específico
+      parameters:
+      - description: ID del producto
+        in: path
+        name: id
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/catalog.GetProductHistoryResponse'
+        "500":
+          description: Internal Server Error
+          schema:
+            additionalProperties:
+              type: string
+            type: object
+      summary: Obtener historial de pujas
       tags:
       - products
 swagger: "2.0"

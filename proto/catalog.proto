@@ -10,6 +10,9 @@ service CatalogService {
   // Una función que recibe un ID y devuelve los detalles del producto
   rpc GetProduct(GetProductRequest) returns (ProductResponse) {}
 
+  // Función para obtener el historial de un producto
+  rpc GetProductHistory(GetProductHistoryRequest) returns (GetProductHistoryResponse) {}
+
   // Función para listar todos los productos
   rpc ListProducts(ListProductsRequest) returns (ListProductsResponse) {}
 }
@@ -35,4 +38,22 @@ message ListProductsRequest {}
 message ListProductsResponse {
   // 'repeated' es el equivalente a un array o slice en Go
   repeated ProductResponse products = 1;
+}
+
+// Mensaje para el historial de un producto
+message GetProductHistoryRequest {
+  string product_id = 1;
+}
+
+// Respuesta con el historial de pujas
+message GetProductHistoryResponse {
+  repeated BidHistoryResponse bids = 1;
+}
+
+// Detalles de cada puja en el historial
+message BidHistoryResponse {
+  string user_id    = 1;
+  string user_name  = 2;
+  double amount     = 3;
+  string created_at = 4; // Para mostrar hace cuánto tiempo fue la puja
 }

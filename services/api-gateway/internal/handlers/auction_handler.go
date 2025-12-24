@@ -76,3 +76,27 @@ func (h *AuctionHandler) PlaceBid(c *gin.Context) {
 	}
 	c.JSON(http.StatusOK, resp)
 }
+
+// GetProductHistory godoc
+// @Summary      Obtener historial de pujas
+// @Description  Obtiene el historial de pujas para un producto específico
+// @Tags         products
+// @Accept       json
+// @Produce      json
+// @Param        id   path      string  true  "ID del producto"
+// @Success      200  {object}  catalog.GetProductHistoryResponse
+// @Failure      500  {object}  map[string]string
+// @Router       /products/{id}/bids [get]
+func (h *AuctionHandler) GetProductHistory(c *gin.Context) {
+	productID := c.Param("id")
+
+	resp, err := h.CatalogClient.GetProductHistory(context.Background(), &catalog.GetProductHistoryRequest{
+		ProductId: productID,
+	})
+
+	if err != nil {
+		c.JSON(http.StatusInternalServerError, gin.H{"error": "Error al obtener el historial de pujas"})
+		return
+	}
+	c.JSON(http.StatusOK, resp)
+}
