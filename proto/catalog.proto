@@ -25,6 +25,7 @@ message ProductResponse {
   string name          = 2;
   double current_price = 3;
   bool   is_active     = 4;
+  string last_bidder   = 5;
 }
 
 // Respuesta para listar productos

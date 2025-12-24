@@ -35,6 +35,8 @@ func (h *AuctionHandler) GetProducts(c *gin.Context) {
 type BidRequest struct {
 	ProductID string  `json:"product_id" binding:"required"`
 	Amount    float64 `json:"amount" binding:"required"`
+	UserID    string  `json:"user_id" binding:"required"`
+	UserName  string  `json:"user_name" binding:"required"`
 }
 
 // PlaceBid godoc
@@ -61,6 +63,8 @@ func (h *AuctionHandler) PlaceBid(c *gin.Context) {
 	resp, err := h.BiddingClient.PlaceBid(context.Background(), &bidding.BidRequest{
 		ProductId: req.ProductID,
 		Amount:    req.Amount,
+		UserId:    req.UserID,
+		UserName:  req.UserName,
 	})
 	if err != nil {
 		c.JSON(http.StatusInternalServerError, gin.H{"error": "Error al procesar la puja"})

@@ -17,18 +17,26 @@ definitions:
         type: string
       is_active:
         type: boolean
+      last_bidder:
+        type: string
       name:
         type: string
     type: object
-  internal_handlers.BidRequest:
+  handlers.BidRequest:
     properties:
       amount:
         type: number
       product_id:
         type: string
+      user_id:
+        type: string
+      user_name:
+        type: string
     required:
     - amount
     - product_id
+    - user_id
+    - user_name
     type: object
 host: localhost:8080
 info:
@@ -55,7 +63,7 @@ paths:
         name: bid
         required: true
         schema:
-          $ref: '#/definitions/internal_handlers.BidRequest'
+          $ref: '#/definitions/handlers.BidRequest'
       produces:
       - application/json
       responses:

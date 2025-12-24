@@ -44,7 +44,7 @@ const docTemplate = `{
                         "in": "body",
                         "required": true,
                         "schema": {
-                            "$ref": "#/definitions/internal_handlers.BidRequest"
+                            "$ref": "#/definitions/handlers.BidRequest"
                         }
                     }
                 ],
@@ -139,22 +139,33 @@ const docTemplate = `{
                 "is_active": {
                     "type": "boolean"
                 },
+                "last_bidder": {
+                    "type": "string"
+                },
                 "name": {
                     "type": "string"
                 }
             }
         },
-        "internal_handlers.BidRequest": {
+        "handlers.BidRequest": {
             "type": "object",
             "required": [
                 "amount",
-                "product_id"
+                "product_id",
+                "user_id",
+                "user_name"
             ],
             "properties": {
                 "amount": {
                     "type": "number"
                 },
                 "product_id": {
+                    "type": "string"
+                },
+                "user_id": {
+                    "type": "string"
+                },
+                "user_name": {
                     "type": "string"
                 }
             }

@@ -27,7 +27,7 @@ func InitDB() *gorm.DB {
 	}
 
 	// Migrar el esquema de la base de datos
-	db.AutoMigrate(&models.Product{})
+	db.AutoMigrate(&models.Product{}, &models.BidHistory{})
 
 	return db
 }

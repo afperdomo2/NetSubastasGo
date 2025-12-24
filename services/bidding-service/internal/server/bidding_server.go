@@ -41,13 +41,19 @@ func (s *BiddingServer) PlaceBid(ctx context.Context, req *bidding.BidRequest) (
 		return &bidding.BidResponse{
 			Success:       false,
 			Message:       "La puja debe ser mayor al precio actual",
-			NewHighestBid: 0,
+			NewHighestBid: 0, // TODO: Obtener el valor actual de Redis para retornarlo aquí
 		}, nil
 	}
 
 	// 3. Publicar evento en Kafka
 	go func() {
-		err := s.KafkaProducer.PublishBid(context.Background(), req.GetProductId(), req.GetAmount())
+		err := s.KafkaProducer.PublishBid(
+			context.Background(),
+			req.GetProductId(),
+			req.GetAmount(),
+			req.GetUserId(),
+			req.GetUserName(),
+		)
 		if err != nil {
 			fmt.Printf("[ERROR] ❌ Fallo al publicar puja en Kafka: %v\n", err)
 		} else {

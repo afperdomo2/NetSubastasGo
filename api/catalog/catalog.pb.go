@@ -73,6 +73,7 @@ type ProductResponse struct {
 	Name          string                 `protobuf:"bytes,2,opt,name=name,proto3" json:"name,omitempty"`
 	CurrentPrice  float64                `protobuf:"fixed64,3,opt,name=current_price,json=currentPrice,proto3" json:"current_price,omitempty"`
 	IsActive      bool                   `protobuf:"varint,4,opt,name=is_active,json=isActive,proto3" json:"is_active,omitempty"`
+	LastBidder    string                 `protobuf:"bytes,5,opt,name=last_bidder,json=lastBidder,proto3" json:"last_bidder,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -133,6 +134,13 @@ func (x *ProductResponse) GetIsActive() bool {
 		return x.IsActive
 	}
 	return false
+}
+
+func (x *ProductResponse) GetLastBidder() string {
+	if x != nil {
+		return x.LastBidder
+	}
+	return ""
 }
 
 // Respuesta para listar productos
@@ -225,12 +233,14 @@ const file_catalog_proto_rawDesc = "" +
 	"\rcatalog.proto\x12\acatalog\"2\n" +
 	"\x11GetProductRequest\x12\x1d\n" +
 	"\n" +
-	"product_id\x18\x01 \x01(\tR\tproductId\"w\n" +
+	"product_id\x18\x01 \x01(\tR\tproductId\"\x98\x01\n" +
 	"\x0fProductResponse\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\tR\x02id\x12\x12\n" +
 	"\x04name\x18\x02 \x01(\tR\x04name\x12#\n" +
 	"\rcurrent_price\x18\x03 \x01(\x01R\fcurrentPrice\x12\x1b\n" +
-	"\tis_active\x18\x04 \x01(\bR\bisActive\"\x15\n" +
+	"\tis_active\x18\x04 \x01(\bR\bisActive\x12\x1f\n" +
+	"\vlast_bidder\x18\x05 \x01(\tR\n" +
+	"lastBidder\"\x15\n" +
 	"\x13ListProductsRequest\"L\n" +
 	"\x14ListProductsResponse\x124\n" +
 	"\bproducts\x18\x01 \x03(\v2\x18.catalog.ProductResponseR\bproducts2\xa5\x01\n" +

@@ -15,6 +15,8 @@ import (
 type BidEvent struct {
 	ProductID string  `json:"product_id"`
 	Amount    float64 `json:"amount"`
+	UserID    string  `json:"user_id"`
+	UserName  string  `json:"user_name"`
 }
 
 func StartConsumer(db *gorm.DB) {
@@ -47,10 +49,31 @@ func StartConsumer(db *gorm.DB) {
 
 		// Actualizar el producto en la base de datos
 		log.Printf("[INFO] 📨 Actualizando precio del producto %s a %.2f", event.ProductID, event.Amount)
-		err = db.Model(&models.Product{}).
-			Where("id = ?", event.ProductID).
-			Update("current_price", event.Amount).
-			Error
+		// err = db.Model(&models.Product{}).
+		// 	Where("id = ?", event.ProductID).
+		// 	Update("current_price", event.Amount).
+		// 	Error
+
+		err = db.Transaction(func(tx *gorm.DB) error {
+			// 1. Actualizar el producto
+			if err := tx.Model(&models.Product{}).Where("id = ?", event.ProductID).
+				Updates(map[string]any{
+					"current_price": event.Amount,
+					"last_bidder":   event.UserName},
+				).
+				Error; err != nil {
+				return err
+			}
+
+			// 2. Crear registro en el historial de subastas
+			history := models.BidHistory{
+				ProductID: event.ProductID,
+				UserID:    event.UserID,
+				UserName:  event.UserName,
+				Amount:    event.Amount,
+			}
+			return tx.Create(&history).Error
+		})
 
 		if err != nil {
 			log.Printf("❌ [kafka] Error actualizando el producto en la base de datos: %v", err)

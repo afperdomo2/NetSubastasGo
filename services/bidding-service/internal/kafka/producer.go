@@ -14,6 +14,8 @@ import (
 type BidEvent struct {
 	ProductID string  `json:"product_id"`
 	Amount    float64 `json:"amount"`
+	UserID    string  `json:"user_id"`
+	UserName  string  `json:"user_name"`
 }
 
 type KafkaProducer struct {
@@ -61,10 +63,12 @@ func InitProducer() *KafkaProducer {
 }
 
 // PublishBid publica un evento de oferta en Kafka
-func (p *KafkaProducer) PublishBid(ctx context.Context, productID string, amount float64) error {
+func (p *KafkaProducer) PublishBid(ctx context.Context, productID string, amount float64, userID string, userName string) error {
 	event := BidEvent{
 		ProductID: productID,
 		Amount:    amount,
+		UserID:    userID,
+		UserName:  userName,
 	}
 
 	messageBytes, err := json.Marshal(event)
