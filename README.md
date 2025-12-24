@@ -1,5 +1,11 @@
 # App
 
+API
+<http://localhost:8080>
+
+Swagger
+<http://localhost:8080/swagger/index.html>
+
 ```sh
 protoc --proto_path=proto --go_out=api/bidding --go_opt=paths=source_relative --go-grpc_out=api/bidding --go-grpc_opt=paths=source_relative bidding.proto
 

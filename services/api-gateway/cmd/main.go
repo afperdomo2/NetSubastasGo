@@ -3,15 +3,33 @@ package main
 import (
 	"afperdomo2/go/netsubastas/api/bidding"
 	"afperdomo2/go/netsubastas/api/catalog"
+	_ "afperdomo2/go/netsubastas/services/api-gateway/docs" // Importar docs generados
 	"afperdomo2/go/netsubastas/services/api-gateway/internal/handlers"
 	"log"
 	"os"
 
 	"github.com/gin-gonic/gin"
 	"github.com/joho/godotenv"
+	swaggerFiles "github.com/swaggo/files"
+	ginSwagger "github.com/swaggo/gin-swagger"
 	"google.golang.org/grpc"
 	"google.golang.org/grpc/credentials/insecure"
 )
+
+// @title           API Gateway NetSubastasGo
+// @version         1.0
+// @description     API Gateway para el sistema de subastas.
+// @termsOfService  http://swagger.io/terms/
+
+// @contact.name   API Support
+// @contact.url    http://www.swagger.io/support
+// @contact.email  support@swagger.io
+
+// @license.name  Apache 2.0
+// @license.url   http://www.apache.org/licenses/LICENSE-2.0.html
+
+// @host      localhost:8080
+// @BasePath  /
 
 func main() {
 	// 1. Cargar variables de entorno
@@ -41,6 +59,9 @@ func main() {
 	// Rutas
 	r.GET("/products", h.GetProducts)
 	r.POST("/bid", h.PlaceBid)
+
+	// Swagger
+	r.GET("/swagger/*any", ginSwagger.WrapHandler(swaggerFiles.Handler))
 
 	log.Printf("[INFO] 🚀 API Gateway iniciado en http://localhost:%s", port)
 	r.Run(":" + port)

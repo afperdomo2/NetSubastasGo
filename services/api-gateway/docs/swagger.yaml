@@ -1,0 +1,104 @@
+basePath: /
+definitions:
+  bidding.BidResponse:
+    properties:
+      message:
+        type: string
+      new_highest_bid:
+        type: number
+      success:
+        type: boolean
+    type: object
+  catalog.ProductResponse:
+    properties:
+      current_price:
+        type: number
+      id:
+        type: string
+      is_active:
+        type: boolean
+      name:
+        type: string
+    type: object
+  internal_handlers.BidRequest:
+    properties:
+      amount:
+        type: number
+      product_id:
+        type: string
+    required:
+    - amount
+    - product_id
+    type: object
+host: localhost:8080
+info:
+  contact:
+    email: support@swagger.io
+    name: API Support
+    url: http://www.swagger.io/support
+  description: API Gateway para el sistema de subastas.
+  license:
+    name: Apache 2.0
+    url: http://www.apache.org/licenses/LICENSE-2.0.html
+  termsOfService: http://swagger.io/terms/
+  title: API Gateway NetSubastasGo
+  version: "1.0"
+paths:
+  /bid:
+    post:
+      consumes:
+      - application/json
+      description: Envía una puja para un producto específico
+      parameters:
+      - description: Información de la puja
+        in: body
+        name: bid
+        required: true
+        schema:
+          $ref: '#/definitions/internal_handlers.BidRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/bidding.BidResponse'
+        "400":
+          description: Bad Request
+          schema:
+            additionalProperties:
+              type: string
+            type: object
+        "500":
+          description: Internal Server Error
+          schema:
+            additionalProperties:
+              type: string
+            type: object
+      summary: Realizar una puja
+      tags:
+      - bidding
+  /products:
+    get:
+      consumes:
+      - application/json
+      description: Obtiene la lista de productos disponibles en el catálogo
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            items:
+              $ref: '#/definitions/catalog.ProductResponse'
+            type: array
+        "500":
+          description: Internal Server Error
+          schema:
+            additionalProperties:
+              type: string
+            type: object
+      summary: Listar productos
+      tags:
+      - products
+swagger: "2.0"

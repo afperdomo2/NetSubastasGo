@@ -14,7 +14,15 @@ type AuctionHandler struct {
 	BiddingClient bidding.BiddingServiceClient
 }
 
-// GetProducts maneja GET /products
+// GetProducts godoc
+// @Summary      Listar productos
+// @Description  Obtiene la lista de productos disponibles en el catálogo
+// @Tags         products
+// @Accept       json
+// @Produce      json
+// @Success      200  {object}  []catalog.ProductResponse
+// @Failure      500  {object}  map[string]string
+// @Router       /products [get]
 func (h *AuctionHandler) GetProducts(c *gin.Context) {
 	resp, err := h.CatalogClient.ListProducts(context.Background(), &catalog.ListProductsRequest{})
 	if err != nil {
@@ -24,12 +32,24 @@ func (h *AuctionHandler) GetProducts(c *gin.Context) {
 	c.JSON(http.StatusOK, resp.Products)
 }
 
-// PlaceBid maneja POST /bid
+type BidRequest struct {
+	ProductID string  `json:"product_id" binding:"required"`
+	Amount    float64 `json:"amount" binding:"required"`
+}
+
+// PlaceBid godoc
+// @Summary      Realizar una puja
+// @Description  Envía una puja para un producto específico
+// @Tags         bidding
+// @Accept       json
+// @Produce      json
+// @Param        bid  body      BidRequest  true  "Información de la puja"
+// @Success      200  {object}  bidding.BidResponse
+// @Failure      400  {object}  map[string]string
+// @Failure      500  {object}  map[string]string
+// @Router       /bid [post]
 func (h *AuctionHandler) PlaceBid(c *gin.Context) {
-	var req struct {
-		ProductID string  `json:"product_id"`
-		Amount    float64 `json:"amount"`
-	}
+	var req BidRequest
 
 	// 1. Validar la solicitud
 	if err := c.ShouldBindJSON(&req); err != nil {
