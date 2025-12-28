@@ -9,6 +9,13 @@ services:
       POSTGRES_PASSWORD: password
     ports:
       - "5434:5432"
+    networks:
+      - netsubastasgo-network
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U user -d auction_db"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
 
   # --- CACHE / ESTADO (Pujas en tiempo real) ---
   redis:
@@ -16,6 +23,13 @@ services:
     container_name: netsubastasgo-redis
     ports:
       - "6379:6379"
+    networks:
+      - netsubastasgo-network
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
 
   # --- MENSAJERÍA (Eventos de subastas) ---
   # Usamos KRaft (sin Zookeeper) para ahorrar recursos
@@ -38,6 +52,8 @@ services:
       - KAFKA_TRANSACTION_STATE_LOG_REPLICATION_FACTOR=1
       - KAFKA_AUTO_CREATE_TOPICS_ENABLE=true
       - KAFKA_INTER_BROKER_LISTENER_NAME=INTERNAL
+    networks:
+      - netsubastasgo-network
 
   # --- UI PARA KAFKA (Opcional, pero te ayudará mucho a ver los mensajes) ---
   kafka-ui:
@@ -48,8 +64,88 @@ services:
     environment:
       KAFKA_CLUSTERS_0_NAME: local
       KAFKA_CLUSTERS_0_BOOTSTRAPSERVERS: kafka:9092
+    networks:
+      - netsubastasgo-network
     depends_on:
       - kafka
+
+  # --- MICROSERVICIOS ---
+
+  # API Gateway
+  api-gateway:
+    build:
+      context: .
+      dockerfile: services/api-gateway/Dockerfile
+    container_name: netsubastasgo-api-gateway
+    ports:
+      - "8080:8080"
+    environment:
+      PORT: 8080
+      CATALOG_SERVICE_ADDR: catalog-service:50051
+      BIDDING_SERVICE_ADDR: bidding-service:50052
+      REDIS_ADDR: redis:6379
+    depends_on:
+      catalog-service:
+        condition: service_started
+      bidding-service:
+        condition: service_started
+      redis:
+        condition: service_healthy
+    networks:
+      - netsubastasgo-network
+    restart: unless-stopped
+
+  # Bidding Service
+  bidding-service:
+    build:
+      context: .
+      dockerfile: services/bidding-service/Dockerfile
+    container_name: netsubastasgo-bidding-service
+    ports:
+      - "50052:50052"
+    environment:
+      GRPC_PORT: 50052
+      CATALOG_SERVICE_ADDR: catalog-service:50051
+      REDIS_ADDR: redis:6379
+      KAFKA_BROKERS: kafka:9092
+    depends_on:
+      catalog-service:
+        condition: service_started
+      redis:
+        condition: service_healthy
+      kafka:
+        condition: service_started
+    networks:
+      - netsubastasgo-network
+    restart: unless-stopped
+
+  # Catalog Service
+  catalog-service:
+    build:
+      context: .
+      dockerfile: services/catalog-service/Dockerfile
+    container_name: netsubastasgo-catalog-service
+    ports:
+      - "50051:50051"
+    environment:
+      DB_HOST: postgres
+      DB_USER: user
+      DB_PASSWORD: password
+      DB_NAME: auction_db
+      DB_PORT: 5432
+      GRPC_PORT: 50051
+      REDIS_ADDR: redis:6379
+      KAFKA_BROKERS: kafka:9092
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+      kafka:
+        condition: service_started
+    networks:
+      - netsubastasgo-network
+    restart: unless-stopped
 
 networks:
   netsubastasgo-network:

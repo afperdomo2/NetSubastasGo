@@ -17,8 +17,10 @@ import (
 
 func main() {
 	// 1. Cargar variables de entorno
-	if err := godotenv.Load("../.env"); err != nil {
-		panic("[ERROR] ❌ Fallo al cargar el archivo .env: configuración requerida no disponible")
+	if err := godotenv.Load(".env"); err != nil {
+		if err := godotenv.Load("../.env"); err != nil {
+			panic("[ERROR] ❌ Fallo al cargar el archivo .env: configuración requerida no disponible")
+		}
 	}
 
 	// 2. Inicializar DB
