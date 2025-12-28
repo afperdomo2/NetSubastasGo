@@ -15,3 +15,7 @@ protoc --proto_path=proto --go_out=api/catalog --go_opt=paths=source_relative --
 ```sh
 go run github.com/swaggo/swag/cmd/swag@latest init -g services/api-gateway/cmd/main.go --output services/api-gateway/docs
 ```
+
+```sh
+docker-compose -f docker-compose.dev.yaml up -d
+```
