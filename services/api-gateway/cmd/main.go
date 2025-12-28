@@ -70,13 +70,14 @@ func main() {
 		hub.HandleWS(c.Writer, c.Request)
 	})
 
-	r.GET("/products/:id/bids", h.GetProductHistory)
-	r.GET("/products", h.GetProducts)
-	r.POST("/bid", h.PlaceBid)
+	r.GET("/api/products/:id/bids", h.GetProductHistory)
+	r.GET("/api/products", h.GetProducts)
+	r.POST("/api/bid", h.PlaceBid)
 
 	// Swagger
 	r.GET("/swagger/*any", ginSwagger.WrapHandler(swaggerFiles.Handler))
 
-	log.Printf("[INFO] 🚀 API Gateway iniciado en http://localhost:%s", port)
+	log.Printf("[INFO] 🚀 API Gateway iniciado en http://localhost:%s/api", port)
+	log.Printf("[INFO] 📖 Documentación Swagger en http://localhost:%s/swagger/index.html", port)
 	r.Run(":" + port)
 }

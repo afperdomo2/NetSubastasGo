@@ -71,7 +71,7 @@ info:
   title: API Gateway NetSubastasGo
   version: "1.0"
 paths:
-  /bid:
+  /api/bid:
     post:
       consumes:
       - application/json
@@ -105,7 +105,7 @@ paths:
       summary: Realizar una puja
       tags:
       - bidding
-  /products:
+  /api/products:
     get:
       consumes:
       - application/json
@@ -128,7 +128,7 @@ paths:
       summary: Listar productos
       tags:
       - products
-  /products/{id}/bids:
+  /api/products/{id}/bids:
     get:
       consumes:
       - application/json

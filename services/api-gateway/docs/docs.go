@@ -24,7 +24,7 @@ const docTemplate = `{
     "host": "{{.Host}}",
     "basePath": "{{.BasePath}}",
     "paths": {
-        "/bid": {
+        "/api/bid": {
             "post": {
                 "description": "Envía una puja para un producto específico",
                 "consumes": [
@@ -76,7 +76,7 @@ const docTemplate = `{
                 }
             }
         },
-        "/products": {
+        "/api/products": {
             "get": {
                 "description": "Obtiene la lista de productos disponibles en el catálogo",
                 "consumes": [
@@ -111,7 +111,7 @@ const docTemplate = `{
                 }
             }
         },
-        "/products/{id}/bids": {
+        "/api/products/{id}/bids": {
             "get": {
                 "description": "Obtiene el historial de pujas para un producto específico",
                 "consumes": [

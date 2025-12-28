@@ -22,7 +22,7 @@ type AuctionHandler struct {
 // @Produce      json
 // @Success      200  {object}  []catalog.ProductResponse
 // @Failure      500  {object}  map[string]string
-// @Router       /products [get]
+// @Router       /api/products [get]
 func (h *AuctionHandler) GetProducts(c *gin.Context) {
 	resp, err := h.CatalogClient.ListProducts(context.Background(), &catalog.ListProductsRequest{})
 	if err != nil {
@@ -49,7 +49,7 @@ type BidRequest struct {
 // @Success      200  {object}  bidding.BidResponse
 // @Failure      400  {object}  map[string]string
 // @Failure      500  {object}  map[string]string
-// @Router       /bid [post]
+// @Router       /api/bid [post]
 func (h *AuctionHandler) PlaceBid(c *gin.Context) {
 	var req BidRequest
 
@@ -86,7 +86,7 @@ func (h *AuctionHandler) PlaceBid(c *gin.Context) {
 // @Param        id   path      string  true  "ID del producto"
 // @Success      200  {object}  catalog.GetProductHistoryResponse
 // @Failure      500  {object}  map[string]string
-// @Router       /products/{id}/bids [get]
+// @Router       /api/products/{id}/bids [get]
 func (h *AuctionHandler) GetProductHistory(c *gin.Context) {
 	productID := c.Param("id")
 
