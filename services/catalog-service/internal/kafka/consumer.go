@@ -8,6 +8,7 @@ import (
 	"os"
 	"strings"
 
+	"github.com/redis/go-redis/v9"
 	"github.com/segmentio/kafka-go"
 	"gorm.io/gorm"
 )
@@ -19,7 +20,7 @@ type BidEvent struct {
 	UserName  string  `json:"user_name"`
 }
 
-func StartConsumer(db *gorm.DB) {
+func StartConsumer(db *gorm.DB, rdb *redis.Client) {
 	brokers := strings.Split(os.Getenv("KAFKA_BROKERS"), ",")
 	topic := "bid-events"
 
@@ -47,15 +48,10 @@ func StartConsumer(db *gorm.DB) {
 			continue
 		}
 
-		// Actualizar el producto en la base de datos
-		log.Printf("[INFO] 📨 Actualizando precio del producto %s a %.2f", event.ProductID, event.Amount)
-		// err = db.Model(&models.Product{}).
-		// 	Where("id = ?", event.ProductID).
-		// 	Update("current_price", event.Amount).
-		// 	Error
-
+		// 1. Actualizar el producto en la base de datos
+		log.Printf("[INFO] 📨 Actualizando precio del producto %s a %.2f en la DB", event.ProductID, event.Amount)
 		err = db.Transaction(func(tx *gorm.DB) error {
-			// 1. Actualizar el producto
+			// 1.1. Actualizar el producto
 			if err := tx.Model(&models.Product{}).Where("id = ?", event.ProductID).
 				Updates(map[string]any{
 					"current_price": event.Amount,
@@ -64,8 +60,7 @@ func StartConsumer(db *gorm.DB) {
 				Error; err != nil {
 				return err
 			}
-
-			// 2. Crear registro en el historial de subastas
+			// 1.2. Crear registro en el historial de subastas
 			history := models.BidHistory{
 				ProductID: event.ProductID,
 				UserID:    event.UserID,
@@ -74,9 +69,13 @@ func StartConsumer(db *gorm.DB) {
 			}
 			return tx.Create(&history).Error
 		})
-
 		if err != nil {
 			log.Printf("❌ [kafka] Error actualizando el producto en la base de datos: %v", err)
 		}
+
+		// 2. Publicar la actualización en Redis Pub/Sub
+		payload, _ := json.Marshal(event)
+		rdb.Publish(context.Background(), "auction_updates", payload)
+		log.Printf("[INFO] 📨 Publicada actualización en Redis para el producto %s", event.ProductID)
 	}
 }

@@ -3,6 +3,7 @@ package main
 import (
 	"afperdomo2/go/netsubastas/api/catalog"
 	"afperdomo2/go/netsubastas/services/catalog-service/internal/kafka"
+	"afperdomo2/go/netsubastas/services/catalog-service/internal/redis"
 	"afperdomo2/go/netsubastas/services/catalog-service/internal/repository"
 	"afperdomo2/go/netsubastas/services/catalog-service/internal/server"
 	"log"
@@ -24,25 +25,28 @@ func main() {
 	db := repository.InitDB()
 	repository.SeedProducts(db) // Ejecutar Semillas (Agrega esta línea)
 
-	// 3. Iniciar el Consumidor de kafka en segundo plano
-	go kafka.StartConsumer(db)
+	// 3. Redis
+	rdb := redis.InitRedis()
 
-	// 4. Crear el listener TCP (el puerto donde vivirá el servicio)
+	// 4. Iniciar el Consumidor de kafka en segundo plano
+	go kafka.StartConsumer(db, rdb)
+
+	// 5. Crear el listener TCP (el puerto donde vivirá el servicio)
 	port := os.Getenv("GRPC_PORT")
 	list, err := net.Listen("tcp", ":"+port)
 	if err != nil {
 		log.Fatalf("[ERROR] ❌ Fallo al crear listener TCP en puerto %s: %v", port, err)
 	}
 
-	// 5. Crear el servidor gRPC
+	// 6. Crear el servidor gRPC
 	grpcServer := grpc.NewServer()
 
-	// 6. Registrar nuestro servicio implementado
+	// 7. Registrar nuestro servicio implementado
 	catalog.RegisterCatalogServiceServer(grpcServer, &server.CatalogServer{DB: db})
 	log.Printf("[INFO] 🚀 Servicio de Catálogo iniciado en puerto %s", port)
 	reflection.Register(grpcServer)
 
-	// 7. Iniciar el servidor gRPC
+	// 8. Iniciar el servidor gRPC
 	if err := grpcServer.Serve(list); err != nil {
 		log.Fatalf("[ERROR] ❌ Fallo al iniciar servidor gRPC: %v", err)
 	}

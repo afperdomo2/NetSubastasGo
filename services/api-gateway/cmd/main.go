@@ -5,6 +5,8 @@ import (
 	"afperdomo2/go/netsubastas/api/catalog"
 	_ "afperdomo2/go/netsubastas/services/api-gateway/docs" // Importar docs generados
 	"afperdomo2/go/netsubastas/services/api-gateway/internal/handlers"
+	"afperdomo2/go/netsubastas/services/api-gateway/internal/redis"
+	"afperdomo2/go/netsubastas/services/api-gateway/internal/ws"
 	"log"
 	"os"
 
@@ -54,9 +56,20 @@ func main() {
 		BiddingClient: bidClient,
 	}
 
+	// 3. Redis
+	rdb := redis.InitRedis()
+
+	// 4. Crear y arrancar el Hub
+	hub := ws.NewHub(rdb)
+	go hub.ListenForUpdates() // Escuchar actualizaciones de Redis
+
 	r := gin.Default()
 
 	// Rutas
+	r.GET("/ws", func(c *gin.Context) {
+		hub.HandleWS(c.Writer, c.Request)
+	})
+
 	r.GET("/products/:id/bids", h.GetProductHistory)
 	r.GET("/products", h.GetProducts)
 	r.POST("/bid", h.PlaceBid)
