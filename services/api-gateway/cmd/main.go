@@ -78,6 +78,7 @@ func main() {
 	r.GET("/swagger/*any", ginSwagger.WrapHandler(swaggerFiles.Handler))
 
 	log.Printf("[INFO] 🚀 API Gateway iniciado en http://localhost:%s/api", port)
+	log.Printf("[INFO] 📱 Websocket en ws://localhost:%s/ws", port)
 	log.Printf("[INFO] 📖 Documentación Swagger en http://localhost:%s/swagger/index.html", port)
 	r.Run(":" + port)
 }
