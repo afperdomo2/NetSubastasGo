@@ -1,8 +1,8 @@
+name: netsubastasgo-dev
 services:
   # --- BASE DE DATOS (Catálogo de productos) ---
   postgres:
     image: postgres:15-alpine
-    container_name: netsubastasgo-db
     environment:
       POSTGRES_DB: auction_db
       POSTGRES_USER: user
@@ -20,7 +20,6 @@ services:
   # --- CACHE / ESTADO (Pujas en tiempo real) ---
   redis:
     image: redis:7-alpine
-    container_name: netsubastasgo-redis
     ports:
       - "6379:6379"
     networks:
@@ -35,7 +34,6 @@ services:
   # Usamos KRaft (sin Zookeeper) para ahorrar recursos
   kafka:
     image: apache/kafka:4.1.1
-    container_name: netsubastasgo-kafka
     ports:
       - "9092:9092" # Puerto interno para otros contenedores
       - "9093:9093" # Puerto externo para clientes en el host
@@ -58,7 +56,6 @@ services:
   # --- UI PARA KAFKA (Opcional, pero te ayudará mucho a ver los mensajes) ---
   kafka-ui:
     image: provectuslabs/kafka-ui:latest
-    container_name: netsubastasgo-kafka-ui
     ports:
       - "8083:8080"
     environment:
@@ -76,7 +73,6 @@ services:
     build:
       context: .
       dockerfile: services/api-gateway/Dockerfile
-    container_name: netsubastasgo-api-gateway
     ports:
       - "8080:8080"
     environment:
@@ -100,7 +96,6 @@ services:
     build:
       context: .
       dockerfile: services/bidding-service/Dockerfile
-    container_name: netsubastasgo-bidding-service
     ports:
       - "50052:50052"
     environment:
@@ -124,7 +119,6 @@ services:
     build:
       context: .
       dockerfile: services/catalog-service/Dockerfile
-    container_name: netsubastasgo-catalog-service
     ports:
       - "50051:50051"
     environment:

@@ -39,6 +39,34 @@ func SeedProducts(db *gorm.DB) {
 			CurrentPrice: 500.00,
 			IsActive:     false, // Producto inactivo para pruebas
 		},
+		{
+			Name:         "Cámara DSLR Canon",
+			Description:  "Modelo EOS 5D Mark IV",
+			InitialPrice: 1500.00,
+			CurrentPrice: 1500.00,
+			IsActive:     true,
+		},
+		{
+			Name:         "Bicicleta de Montaña",
+			Description:  "Cuadro de aluminio, 21 velocidades",
+			InitialPrice: 300.00,
+			CurrentPrice: 300.00,
+			IsActive:     true,
+		},
+		{
+			Name:         "Auriculares Bluetooth",
+			Description:  "Cancelación de ruido activa",
+			InitialPrice: 150.00,
+			CurrentPrice: 150.00,
+			IsActive:     true,
+		},
+		{
+			Name:         "Smart TV 4K",
+			Description:  "Pantalla de 55 pulgadas, HDR",
+			InitialPrice: 700.00,
+			CurrentPrice: 700.00,
+			IsActive:     true,
+		},
 	}
 
 	// 3. Insertar en la DB
