@@ -7,6 +7,7 @@ import (
 	"context"
 	"errors"
 	"fmt"
+	"strconv"
 
 	bidRedis "afperdomo2/go/netsubastas/services/bidding-service/internal/redis"
 
@@ -38,10 +39,29 @@ func (s *BiddingServer) PlaceBid(ctx context.Context, req *bidding.BidRequest) (
 	}
 
 	if !success {
+		// Obtener el valor actual desde Redis para informar al usuario
+		key := fmt.Sprintf("product:bid:%s", req.GetProductId())
+		val, err := s.RedisClient.Get(ctx, key).Result()
+		if err == redis.Nil {
+			// No existe valor guardado en Redis
+			return &bidding.BidResponse{
+				Success:       false,
+				Message:       "La puja debe ser mayor al precio actual (0)",
+				NewHighestBid: 0,
+			}, nil
+		} else if err != nil {
+			return nil, fmt.Errorf("error interno al procesar la puja: %v", err)
+		}
+
+		current, err := strconv.ParseFloat(val, 64)
+		if err != nil {
+			return nil, fmt.Errorf("error interno al procesar la puja: %v", err)
+		}
+
 		return &bidding.BidResponse{
 			Success:       false,
-			Message:       "La puja debe ser mayor al precio actual",
-			NewHighestBid: 0, // TODO: Obtener el valor actual de Redis para retornarlo aquí
+			Message:       fmt.Sprintf("La puja debe ser mayor al precio actual (%.2f)", current),
+			NewHighestBid: current,
 		}, nil
 	}
 

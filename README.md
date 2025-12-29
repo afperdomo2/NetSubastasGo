@@ -18,4 +18,8 @@ go run github.com/swaggo/swag/cmd/swag@latest init -g services/api-gateway/cmd/m
 
 ```sh
 docker-compose -f docker-compose.dev.yaml up -d
+
+docker-compose -f docker-compose.dev.yaml up -d --build
+
+docker-compose -f docker-compose.dev.yaml up -d --build catalog-service
 ```
