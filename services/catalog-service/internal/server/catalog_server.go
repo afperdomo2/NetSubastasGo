@@ -32,8 +32,10 @@ func (s *CatalogServer) GetProduct(ctx context.Context, req *catalog.GetProductR
 	return &catalog.ProductResponse{
 		Id:           fmt.Sprintf("%d", product.ID), // Convertimos uint a string
 		Name:         product.Name,
+		Description:  product.Description,
 		CurrentPrice: product.CurrentPrice,
 		IsActive:     product.IsActive,
+		LastBidder:   product.LastBidder,
 	}, nil
 }
 
@@ -52,8 +54,10 @@ func (s *CatalogServer) ListProducts(ctx context.Context, req *catalog.ListProdu
 		grpcProducts = append(grpcProducts, &catalog.ProductResponse{
 			Id:           fmt.Sprintf("%d", product.ID),
 			Name:         product.Name,
+			Description:  product.Description,
 			CurrentPrice: product.CurrentPrice,
 			IsActive:     product.IsActive,
+			LastBidder:   product.LastBidder,
 		})
 	}
 

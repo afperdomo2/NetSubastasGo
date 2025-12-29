@@ -3,7 +3,7 @@ syntax = "proto3";
 package catalog;
 
 // Esto es necesario para que Go sepa dónde generar el código
-option go_package = "github.com/afperdomo2/netsubastas/api/catalog";
+option go_package = "afperdomo2/go/netsubastas/api/catalog";
 
 // Definición del servicio
 service CatalogService {
@@ -26,6 +26,7 @@ message GetProductRequest {
 message ProductResponse {
   string id            = 1;
   string name          = 2;
+  string description   = 6;
   double current_price = 3;
   bool   is_active     = 4;
   string last_bidder   = 5;

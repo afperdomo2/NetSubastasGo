@@ -203,6 +203,9 @@ const docTemplate = `{
                 "current_price": {
                     "type": "number"
                 },
+                "description": {
+                    "type": "string"
+                },
                 "id": {
                     "type": "string"
                 },

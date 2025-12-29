@@ -32,6 +32,8 @@ definitions:
     properties:
       current_price:
         type: number
+      description:
+        type: string
       id:
         type: string
       is_active:
