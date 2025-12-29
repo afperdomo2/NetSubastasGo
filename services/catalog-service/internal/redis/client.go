@@ -1,12 +1,21 @@
 package redis
 
 import (
+	"context"
+
 	"github.com/redis/go-redis/v9"
 )
 
-func InitRedis(addr string) *redis.Client {
+func InitRedis(addr, password string) (*redis.Client, error) {
 	rdb := redis.NewClient(&redis.Options{
-		Addr: addr,
+		Addr:     addr,
+		Password: password,
 	})
-	return rdb
+
+	// Verificar la conexión
+	if err := rdb.Ping(context.Background()).Err(); err != nil {
+		return nil, err
+	}
+
+	return rdb, nil
 }

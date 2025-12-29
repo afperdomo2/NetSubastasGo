@@ -12,6 +12,7 @@ type Config struct {
 	CatalogServiceAddr string
 	BiddingServiceAddr string
 	RedisAddr          string
+	RedisPassword      string
 }
 
 func LoadConfig() *Config {
@@ -24,6 +25,7 @@ func LoadConfig() *Config {
 		CatalogServiceAddr: getEnv("CATALOG_SERVICE_ADDR"),
 		BiddingServiceAddr: getEnv("BIDDING_SERVICE_ADDR"),
 		RedisAddr:          getEnv("REDIS_ADDR"),
+		RedisPassword:      getEnv("REDIS_PASSWORD"),
 	}
 
 	return cfg

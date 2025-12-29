@@ -51,7 +51,10 @@ func main() {
 	}
 
 	// 3. Redis
-	rdb := redis.InitRedis(cfg.RedisAddr)
+	rdb, err := redis.InitRedis(cfg.RedisAddr, cfg.RedisPassword)
+	if err != nil {
+		log.Fatalf("[ERROR] ❌ Fallo al conectar con Redis: %v", err)
+	}
 
 	// 4. Crear y arrancar el Hub
 	hub := ws.NewHub(rdb)

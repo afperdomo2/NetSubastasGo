@@ -11,6 +11,7 @@ type Config struct {
 	GRPCPort           string
 	CatalogServiceAddr string
 	RedisAddr          string
+	RedisPassword      string
 	KafkaBrokers       string
 }
 
@@ -23,6 +24,7 @@ func LoadConfig() *Config {
 		GRPCPort:           getEnv("GRPC_PORT"),
 		CatalogServiceAddr: getEnv("CATALOG_SERVICE_ADDR"),
 		RedisAddr:          getEnv("REDIS_ADDR"),
+		RedisPassword:      getEnv("REDIS_PASSWORD"),
 		KafkaBrokers:       getEnv("KAFKA_BROKERS"),
 	}
 

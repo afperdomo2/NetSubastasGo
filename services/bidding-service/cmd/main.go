@@ -19,7 +19,10 @@ func main() {
 	cfg := config.LoadConfig()
 
 	// 2. Redis
-	rdb := redis.InitRedis(cfg.RedisAddr)
+	rdb, err := redis.InitRedis(cfg.RedisAddr, cfg.RedisPassword)
+	if err != nil {
+		log.Fatalf("[ERROR] ❌ Fallo al conectar con Redis: %v", err)
+	}
 
 	// 3. Cliente de Catalog Service
 	catClient := client.NewCatalogClient(cfg.CatalogServiceAddr)

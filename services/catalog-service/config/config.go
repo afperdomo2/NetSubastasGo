@@ -8,14 +8,15 @@ import (
 )
 
 type Config struct {
-	DBHost       string
-	DBUser       string
-	DBPassword   string
-	DBName       string
-	DBPort       string
-	GRPCPort     string
-	RedisAddr    string
-	KafkaBrokers string
+	DBHost        string
+	DBUser        string
+	DBPassword    string
+	DBName        string
+	DBPort        string
+	GRPCPort      string
+	RedisAddr     string
+	RedisPassword string
+	KafkaBrokers  string
 }
 
 func LoadConfig() *Config {
@@ -24,14 +25,15 @@ func LoadConfig() *Config {
 	_ = godotenv.Load("../.env") // Busca en ../
 
 	cfg := &Config{
-		DBHost:       getEnv("DB_HOST"),
-		DBUser:       getEnv("DB_USER"),
-		DBPassword:   getEnv("DB_PASSWORD"),
-		DBName:       getEnv("DB_NAME"),
-		DBPort:       getEnv("DB_PORT"),
-		GRPCPort:     getEnv("GRPC_PORT"),
-		RedisAddr:    getEnv("REDIS_ADDR"),
-		KafkaBrokers: getEnv("KAFKA_BROKERS"),
+		DBHost:        getEnv("DB_HOST"),
+		DBUser:        getEnv("DB_USER"),
+		DBPassword:    getEnv("DB_PASSWORD"),
+		DBName:        getEnv("DB_NAME"),
+		DBPort:        getEnv("DB_PORT"),
+		GRPCPort:      getEnv("GRPC_PORT"),
+		RedisAddr:     getEnv("REDIS_ADDR"),
+		RedisPassword: getEnv("REDIS_PASSWORD"),
+		KafkaBrokers:  getEnv("KAFKA_BROKERS"),
 	}
 
 	return cfg

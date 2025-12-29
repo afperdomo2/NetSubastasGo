@@ -22,10 +22,11 @@ services:
     image: redis:7-alpine
     ports:
       - "6379:6379"
+    command: redis-server --requirepass redispassword123 --appendonly yes
     networks:
       - netsubastasgo-network
     healthcheck:
-      test: ["CMD", "redis-cli", "ping"]
+      test: ["CMD", "redis-cli", "-a", "redispassword123", "ping"]
       interval: 10s
       timeout: 5s
       retries: 5
@@ -80,6 +81,7 @@ services:
       CATALOG_SERVICE_ADDR: catalog-service:50051
       BIDDING_SERVICE_ADDR: bidding-service:50052
       REDIS_ADDR: redis:6379
+      REDIS_PASSWORD: redispassword123
     depends_on:
       catalog-service:
         condition: service_started
@@ -102,6 +104,7 @@ services:
       GRPC_PORT: 50052
       CATALOG_SERVICE_ADDR: catalog-service:50051
       REDIS_ADDR: redis:6379
+      REDIS_PASSWORD: redispassword123
       KAFKA_BROKERS: kafka:9092
     depends_on:
       catalog-service:
@@ -129,6 +132,7 @@ services:
       DB_PORT: 5432
       GRPC_PORT: 50051
       REDIS_ADDR: redis:6379
+      REDIS_PASSWORD: redispassword123
       KAFKA_BROKERS: kafka:9092
     depends_on:
       postgres:
