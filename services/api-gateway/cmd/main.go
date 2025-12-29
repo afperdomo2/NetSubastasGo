@@ -3,15 +3,14 @@ package main
 import (
 	"afperdomo2/go/netsubastas/api/bidding"
 	"afperdomo2/go/netsubastas/api/catalog"
+	"afperdomo2/go/netsubastas/services/api-gateway/config"
 	_ "afperdomo2/go/netsubastas/services/api-gateway/docs" // Importar docs generados
 	"afperdomo2/go/netsubastas/services/api-gateway/internal/handlers"
 	"afperdomo2/go/netsubastas/services/api-gateway/internal/redis"
 	"afperdomo2/go/netsubastas/services/api-gateway/internal/ws"
 	"log"
-	"os"
 
 	"github.com/gin-gonic/gin"
-	"github.com/joho/godotenv"
 	swaggerFiles "github.com/swaggo/files"
 	ginSwagger "github.com/swaggo/gin-swagger"
 	"google.golang.org/grpc"
@@ -34,23 +33,16 @@ import (
 // @BasePath  /
 
 func main() {
-	// 1. Cargar variables de entorno
-	if err := godotenv.Load(".env"); err != nil {
-		if err := godotenv.Load("../.env"); err != nil {
-			panic("[ERROR] ❌ Fallo al cargar el archivo .env: configuración requerida no disponible")
-		}
-	}
-	port := os.Getenv("PORT")
-	catAddr := os.Getenv("CATALOG_SERVICE_ADDR")
-	bidAddr := os.Getenv("BIDDING_SERVICE_ADDR")
+	// 1. Cargar y validar configuración
+	cfg := config.LoadConfig()
 
 	// 2. Conectar los servicios
 	// 2.1. Conexión al Catalog Service
-	catConn, _ := grpc.NewClient(catAddr, grpc.WithTransportCredentials(insecure.NewCredentials()))
+	catConn, _ := grpc.NewClient(cfg.CatalogServiceAddr, grpc.WithTransportCredentials(insecure.NewCredentials()))
 	catClient := catalog.NewCatalogServiceClient(catConn)
 
 	// 2.2. Conexión al Bidding Service
-	bidConn, _ := grpc.NewClient(bidAddr, grpc.WithTransportCredentials(insecure.NewCredentials()))
+	bidConn, _ := grpc.NewClient(cfg.BiddingServiceAddr, grpc.WithTransportCredentials(insecure.NewCredentials()))
 	bidClient := bidding.NewBiddingServiceClient(bidConn)
 
 	h := &handlers.AuctionHandler{
@@ -59,7 +51,7 @@ func main() {
 	}
 
 	// 3. Redis
-	rdb := redis.InitRedis()
+	rdb := redis.InitRedis(cfg.RedisAddr)
 
 	// 4. Crear y arrancar el Hub
 	hub := ws.NewHub(rdb)
@@ -79,8 +71,8 @@ func main() {
 	// Swagger
 	r.GET("/swagger/*any", ginSwagger.WrapHandler(swaggerFiles.Handler))
 
-	log.Printf("[INFO] 🚀 API Gateway iniciado en http://localhost:%s/api", port)
-	log.Printf("[INFO] 📱 Websocket en ws://localhost:%s/ws", port)
-	log.Printf("[INFO] 📖 Documentación Swagger en http://localhost:%s/swagger/index.html", port)
-	r.Run(":" + port)
+	log.Printf("[INFO] 🚀 API Gateway iniciado en http://localhost:%s/api", cfg.Port)
+	log.Printf("[INFO] 📱 Websocket en ws://localhost:%s/ws", cfg.Port)
+	log.Printf("[INFO] 📖 Documentación Swagger en http://localhost:%s/swagger/index.html", cfg.Port)
+	r.Run(":" + cfg.Port)
 }

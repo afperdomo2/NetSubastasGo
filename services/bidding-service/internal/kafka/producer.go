@@ -4,7 +4,6 @@ import (
 	"context"
 	"encoding/json"
 	"log"
-	"os"
 	"strings"
 	"time"
 
@@ -23,12 +22,12 @@ type KafkaProducer struct {
 }
 
 // InitProducer inicializa y devuelve un productor de Kafka
-func InitProducer() *KafkaProducer {
-	brokers := strings.Split(os.Getenv("KAFKA_BROKERS"), ",")
+func InitProducer(brokers string) *KafkaProducer {
+	brokersList := strings.Split(brokers, ",")
 	topic := "bid-events"
 
 	// Crear el topic manualmente al inicio
-	conn, err := kafka.Dial("tcp", brokers[0])
+	conn, err := kafka.Dial("tcp", brokersList[0])
 	if err == nil {
 		defer conn.Close()
 
@@ -46,7 +45,7 @@ func InitProducer() *KafkaProducer {
 	log.Println("[INFO] 📨 Productor Kafka iniciado correctamente")
 
 	writer := &kafka.Writer{
-		Addr:         kafka.TCP(brokers...),
+		Addr:         kafka.TCP(brokersList...),
 		Topic:        topic,
 		Balancer:     &kafka.Hash{},    // Balanceo basado en la clave (ProductID)
 		MaxAttempts:  10,               // Más intentos para superar parpadeos de red

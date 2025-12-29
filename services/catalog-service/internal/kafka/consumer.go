@@ -5,7 +5,6 @@ import (
 	"context"
 	"encoding/json"
 	"log"
-	"os"
 	"strings"
 
 	"github.com/redis/go-redis/v9"
@@ -20,12 +19,12 @@ type BidEvent struct {
 	UserName  string  `json:"user_name"`
 }
 
-func StartConsumer(db *gorm.DB, rdb *redis.Client) {
-	brokers := strings.Split(os.Getenv("KAFKA_BROKERS"), ",")
+func StartConsumer(db *gorm.DB, rdb *redis.Client, brokers string) {
+	brokersList := strings.Split(brokers, ",")
 	topic := "bid-events"
 
 	reader := kafka.NewReader(kafka.ReaderConfig{
-		Brokers:  brokers,
+		Brokers:  brokersList,
 		Topic:    topic,
 		GroupID:  "catalog-group", // Importante para que Kafka gestione el offset
 		MinBytes: 10e3,            // 10KB

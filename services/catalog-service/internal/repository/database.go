@@ -4,20 +4,19 @@ import (
 	"afperdomo2/go/netsubastas/services/catalog-service/internal/models"
 	"fmt"
 	"log"
-	"os"
 
 	"gorm.io/driver/postgres"
 	"gorm.io/gorm"
 )
 
-func InitDB() *gorm.DB {
-	// Construir la cadena de conexión utilizando las variables de entorno
+func InitDB(host, user, password, dbname, port string) *gorm.DB {
+	// Construir la cadena de conexión utilizando los parámetros proporcionados
 	dsn := fmt.Sprintf("host=%s user=%s password=%s dbname=%s port=%s sslmode=disable",
-		os.Getenv("DB_HOST"),
-		os.Getenv("DB_USER"),
-		os.Getenv("DB_PASSWORD"),
-		os.Getenv("DB_NAME"),
-		os.Getenv("DB_PORT"),
+		host,
+		user,
+		password,
+		dbname,
+		port,
 	)
 
 	// Conectar a la base de datos
