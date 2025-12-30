@@ -393,6 +393,112 @@ func (x *BidHistoryResponse) GetCreatedAt() string {
 	return ""
 }
 
+// Mensajes para cerrar una subasta
+type CloseAuctionRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	ProductId     string                 `protobuf:"bytes,1,opt,name=product_id,json=productId,proto3" json:"product_id,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *CloseAuctionRequest) Reset() {
+	*x = CloseAuctionRequest{}
+	mi := &file_catalog_proto_msgTypes[7]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *CloseAuctionRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*CloseAuctionRequest) ProtoMessage() {}
+
+func (x *CloseAuctionRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_catalog_proto_msgTypes[7]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use CloseAuctionRequest.ProtoReflect.Descriptor instead.
+func (*CloseAuctionRequest) Descriptor() ([]byte, []int) {
+	return file_catalog_proto_rawDescGZIP(), []int{7}
+}
+
+func (x *CloseAuctionRequest) GetProductId() string {
+	if x != nil {
+		return x.ProductId
+	}
+	return ""
+}
+
+// Respuesta al cerrar una subasta
+type CloseAuctionResponse struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Success       bool                   `protobuf:"varint,1,opt,name=success,proto3" json:"success,omitempty"`
+	WinnerName    string                 `protobuf:"bytes,2,opt,name=winner_name,json=winnerName,proto3" json:"winner_name,omitempty"`
+	FinalPrice    float64                `protobuf:"fixed64,3,opt,name=final_price,json=finalPrice,proto3" json:"final_price,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *CloseAuctionResponse) Reset() {
+	*x = CloseAuctionResponse{}
+	mi := &file_catalog_proto_msgTypes[8]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *CloseAuctionResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*CloseAuctionResponse) ProtoMessage() {}
+
+func (x *CloseAuctionResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_catalog_proto_msgTypes[8]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use CloseAuctionResponse.ProtoReflect.Descriptor instead.
+func (*CloseAuctionResponse) Descriptor() ([]byte, []int) {
+	return file_catalog_proto_rawDescGZIP(), []int{8}
+}
+
+func (x *CloseAuctionResponse) GetSuccess() bool {
+	if x != nil {
+		return x.Success
+	}
+	return false
+}
+
+func (x *CloseAuctionResponse) GetWinnerName() string {
+	if x != nil {
+		return x.WinnerName
+	}
+	return ""
+}
+
+func (x *CloseAuctionResponse) GetFinalPrice() float64 {
+	if x != nil {
+		return x.FinalPrice
+	}
+	return 0
+}
+
 var File_catalog_proto protoreflect.FileDescriptor
 
 const file_catalog_proto_rawDesc = "" +
@@ -421,12 +527,22 @@ const file_catalog_proto_rawDesc = "" +
 	"\tuser_name\x18\x02 \x01(\tR\buserName\x12\x16\n" +
 	"\x06amount\x18\x03 \x01(\x01R\x06amount\x12\x1d\n" +
 	"\n" +
-	"created_at\x18\x04 \x01(\tR\tcreatedAt2\x83\x02\n" +
+	"created_at\x18\x04 \x01(\tR\tcreatedAt\"4\n" +
+	"\x13CloseAuctionRequest\x12\x1d\n" +
+	"\n" +
+	"product_id\x18\x01 \x01(\tR\tproductId\"r\n" +
+	"\x14CloseAuctionResponse\x12\x18\n" +
+	"\asuccess\x18\x01 \x01(\bR\asuccess\x12\x1f\n" +
+	"\vwinner_name\x18\x02 \x01(\tR\n" +
+	"winnerName\x12\x1f\n" +
+	"\vfinal_price\x18\x03 \x01(\x01R\n" +
+	"finalPrice2\xd2\x02\n" +
 	"\x0eCatalogService\x12D\n" +
 	"\n" +
 	"GetProduct\x12\x1a.catalog.GetProductRequest\x1a\x18.catalog.ProductResponse\"\x00\x12\\\n" +
 	"\x11GetProductHistory\x12!.catalog.GetProductHistoryRequest\x1a\".catalog.GetProductHistoryResponse\"\x00\x12M\n" +
-	"\fListProducts\x12\x1c.catalog.ListProductsRequest\x1a\x1d.catalog.ListProductsResponse\"\x00B'Z%afperdomo2/go/netsubastas/api/catalogb\x06proto3"
+	"\fListProducts\x12\x1c.catalog.ListProductsRequest\x1a\x1d.catalog.ListProductsResponse\"\x00\x12M\n" +
+	"\fCloseAuction\x12\x1c.catalog.CloseAuctionRequest\x1a\x1d.catalog.CloseAuctionResponse\"\x00B'Z%afperdomo2/go/netsubastas/api/catalogb\x06proto3"
 
 var (
 	file_catalog_proto_rawDescOnce sync.Once
@@ -440,7 +556,7 @@ func file_catalog_proto_rawDescGZIP() []byte {
 	return file_catalog_proto_rawDescData
 }
 
-var file_catalog_proto_msgTypes = make([]protoimpl.MessageInfo, 7)
+var file_catalog_proto_msgTypes = make([]protoimpl.MessageInfo, 9)
 var file_catalog_proto_goTypes = []any{
 	(*GetProductRequest)(nil),         // 0: catalog.GetProductRequest
 	(*ProductResponse)(nil),           // 1: catalog.ProductResponse
@@ -449,6 +565,8 @@ var file_catalog_proto_goTypes = []any{
 	(*GetProductHistoryRequest)(nil),  // 4: catalog.GetProductHistoryRequest
 	(*GetProductHistoryResponse)(nil), // 5: catalog.GetProductHistoryResponse
 	(*BidHistoryResponse)(nil),        // 6: catalog.BidHistoryResponse
+	(*CloseAuctionRequest)(nil),       // 7: catalog.CloseAuctionRequest
+	(*CloseAuctionResponse)(nil),      // 8: catalog.CloseAuctionResponse
 }
 var file_catalog_proto_depIdxs = []int32{
 	1, // 0: catalog.ListProductsResponse.products:type_name -> catalog.ProductResponse
@@ -456,11 +574,13 @@ var file_catalog_proto_depIdxs = []int32{
 	0, // 2: catalog.CatalogService.GetProduct:input_type -> catalog.GetProductRequest
 	4, // 3: catalog.CatalogService.GetProductHistory:input_type -> catalog.GetProductHistoryRequest
 	2, // 4: catalog.CatalogService.ListProducts:input_type -> catalog.ListProductsRequest
-	1, // 5: catalog.CatalogService.GetProduct:output_type -> catalog.ProductResponse
-	5, // 6: catalog.CatalogService.GetProductHistory:output_type -> catalog.GetProductHistoryResponse
-	3, // 7: catalog.CatalogService.ListProducts:output_type -> catalog.ListProductsResponse
-	5, // [5:8] is the sub-list for method output_type
-	2, // [2:5] is the sub-list for method input_type
+	7, // 5: catalog.CatalogService.CloseAuction:input_type -> catalog.CloseAuctionRequest
+	1, // 6: catalog.CatalogService.GetProduct:output_type -> catalog.ProductResponse
+	5, // 7: catalog.CatalogService.GetProductHistory:output_type -> catalog.GetProductHistoryResponse
+	3, // 8: catalog.CatalogService.ListProducts:output_type -> catalog.ListProductsResponse
+	8, // 9: catalog.CatalogService.CloseAuction:output_type -> catalog.CloseAuctionResponse
+	6, // [6:10] is the sub-list for method output_type
+	2, // [2:6] is the sub-list for method input_type
 	2, // [2:2] is the sub-list for extension type_name
 	2, // [2:2] is the sub-list for extension extendee
 	0, // [0:2] is the sub-list for field type_name
@@ -477,7 +597,7 @@ func file_catalog_proto_init() {
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_catalog_proto_rawDesc), len(file_catalog_proto_rawDesc)),
 			NumEnums:      0,
-			NumMessages:   7,
+			NumMessages:   9,
 			NumExtensions: 0,
 			NumServices:   1,
 		},

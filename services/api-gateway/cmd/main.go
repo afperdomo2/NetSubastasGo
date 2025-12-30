@@ -83,6 +83,7 @@ func main() {
 
 	r.GET("/api/products/:id/bids", h.GetProductHistory)
 	r.GET("/api/products", h.GetProducts)
+	r.PATCH("/api/products/:id/close", h.CloseAuction)
 	r.POST("/api/bid", h.PlaceBid)
 
 	// Swagger

@@ -21,6 +21,15 @@ definitions:
       user_name:
         type: string
     type: object
+  catalog.CloseAuctionResponse:
+    properties:
+      final_price:
+        type: number
+      success:
+        type: boolean
+      winner_name:
+        type: string
+    type: object
   catalog.GetProductHistoryResponse:
     properties:
       bids:
@@ -155,6 +164,39 @@ paths:
               type: string
             type: object
       summary: Obtener historial de pujas
+      tags:
+      - products
+  /api/products/{id}/close:
+    patch:
+      consumes:
+      - application/json
+      description: Cierra la subasta de un producto (no se podrán enviar más pujas)
+      parameters:
+      - description: ID del producto
+        in: path
+        name: id
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/catalog.CloseAuctionResponse'
+        "400":
+          description: Bad Request
+          schema:
+            additionalProperties:
+              type: string
+            type: object
+        "500":
+          description: Internal Server Error
+          schema:
+            additionalProperties:
+              type: string
+            type: object
+      summary: Cerrar subasta
       tags:
       - products
 swagger: "2.0"

@@ -4,16 +4,20 @@ import (
 	"afperdomo2/go/netsubastas/api/catalog"
 	"afperdomo2/go/netsubastas/services/catalog-service/internal/models"
 	"context"
+	"encoding/json"
 	"errors"
 	"fmt"
+	"time"
 
+	"github.com/redis/go-redis/v9"
 	"gorm.io/gorm"
 )
 
 // CatalogServer es la estructura que implementará la interfaz definida en el .proto
 type CatalogServer struct {
 	catalog.UnimplementedCatalogServiceServer
-	DB *gorm.DB
+	DB    *gorm.DB
+	Redis *redis.Client
 }
 
 // GetProduct busca un producto en la DB y lo devuelve en formato gRPC
@@ -36,6 +40,59 @@ func (s *CatalogServer) GetProduct(ctx context.Context, req *catalog.GetProductR
 		CurrentPrice: product.CurrentPrice,
 		IsActive:     product.IsActive,
 		LastBidder:   product.LastBidder,
+	}, nil
+}
+
+// CloseAuction cierra la subasta de un producto: marca como inactivo y retorna ganador y precio final.
+func (s *CatalogServer) CloseAuction(ctx context.Context, req *catalog.CloseAuctionRequest) (*catalog.CloseAuctionResponse, error) {
+	var product models.Product
+
+	// Buscar el producto
+	if err := s.DB.First(&product, req.GetProductId()).Error; err != nil {
+		if errors.Is(err, gorm.ErrRecordNotFound) {
+			return &catalog.CloseAuctionResponse{Success: false}, errors.New("producto no encontrado")
+		}
+		return &catalog.CloseAuctionResponse{Success: false}, err
+	}
+
+	// Si ya está inactivo, devolver el estado actual
+	if !product.IsActive {
+		return &catalog.CloseAuctionResponse{
+			Success:    true,
+			WinnerName: product.LastBidder,
+			FinalPrice: product.CurrentPrice,
+		}, nil
+	}
+
+	// Actualizar en transacción: marcar inactivo
+	err := s.DB.Transaction(func(tx *gorm.DB) error {
+		if err := tx.Model(&models.Product{}).Where("id = ?", req.GetProductId()).Update("is_active", false).Error; err != nil {
+			return err
+		}
+		return nil
+	})
+	if err != nil {
+		return &catalog.CloseAuctionResponse{Success: false}, err
+	}
+
+	// Publicar evento de cierre en Redis para notificar a clientes WebSocket
+	if s.Redis != nil {
+		payload := map[string]any{
+			"event":       "auction_closed",
+			"product_id":  req.GetProductId(),
+			"winner_name": product.LastBidder,
+			"final_price": product.CurrentPrice,
+			"timestamp":   time.Now().UTC().Format(time.RFC3339),
+		}
+		if b, err := json.Marshal(payload); err == nil {
+			s.Redis.Publish(context.Background(), "auction_updates", b)
+		}
+	}
+
+	return &catalog.CloseAuctionResponse{
+		Success:    true,
+		WinnerName: product.LastBidder,
+		FinalPrice: product.CurrentPrice,
 	}, nil
 }
 

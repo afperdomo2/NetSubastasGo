@@ -15,6 +15,9 @@ service CatalogService {
 
   // Función para listar todos los productos
   rpc ListProducts(ListProductsRequest) returns (ListProductsResponse) {}
+
+  // Función para cerrar una subasta
+  rpc CloseAuction(CloseAuctionRequest) returns (CloseAuctionResponse) {}
 }
 
 // Lo que enviamos: solo el ID del producto
@@ -57,4 +60,16 @@ message BidHistoryResponse {
   string user_name  = 2;
   double amount     = 3;
   string created_at = 4; // Para mostrar hace cuánto tiempo fue la puja
+}
+
+// Mensajes para cerrar una subasta
+message CloseAuctionRequest {
+  string product_id = 1;
+}
+
+// Respuesta al cerrar una subasta
+message CloseAuctionResponse {
+  bool   success     = 1;
+  string winner_name = 2;
+  double final_price = 3;
 }

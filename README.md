@@ -237,6 +237,16 @@ Respuesta (ejemplo):
 }
 ```
 
+- **PATCH** `/api/products/:id/close` — Cerrar la subasta de un producto (ejemplo de respuesta):
+
+```json
+{
+   "success": true,
+   "winner_name": "Juan Pérez",
+   "final_price": 150.0
+}
+```
+
 - **WebSocket** `/ws` — Mensajes que puedes recibir:
 
 ```json

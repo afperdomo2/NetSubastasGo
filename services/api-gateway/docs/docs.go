@@ -151,6 +151,56 @@ const docTemplate = `{
                     }
                 }
             }
+        },
+        "/api/products/{id}/close": {
+            "patch": {
+                "description": "Cierra la subasta de un producto (no se podrán enviar más pujas)",
+                "consumes": [
+                    "application/json"
+                ],
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "products"
+                ],
+                "summary": "Cerrar subasta",
+                "parameters": [
+                    {
+                        "type": "string",
+                        "description": "ID del producto",
+                        "name": "id",
+                        "in": "path",
+                        "required": true
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "schema": {
+                            "$ref": "#/definitions/catalog.CloseAuctionResponse"
+                        }
+                    },
+                    "400": {
+                        "description": "Bad Request",
+                        "schema": {
+                            "type": "object",
+                            "additionalProperties": {
+                                "type": "string"
+                            }
+                        }
+                    },
+                    "500": {
+                        "description": "Internal Server Error",
+                        "schema": {
+                            "type": "object",
+                            "additionalProperties": {
+                                "type": "string"
+                            }
+                        }
+                    }
+                }
+            }
         }
     },
     "definitions": {
@@ -182,6 +232,20 @@ const docTemplate = `{
                     "type": "string"
                 },
                 "user_name": {
+                    "type": "string"
+                }
+            }
+        },
+        "catalog.CloseAuctionResponse": {
+            "type": "object",
+            "properties": {
+                "final_price": {
+                    "type": "number"
+                },
+                "success": {
+                    "type": "boolean"
+                },
+                "winner_name": {
                     "type": "string"
                 }
             }

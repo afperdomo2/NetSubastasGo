@@ -41,7 +41,7 @@ func main() {
 	grpcServer := grpc.NewServer()
 
 	// 7. Registrar nuestro servicio implementado
-	catalog.RegisterCatalogServiceServer(grpcServer, &server.CatalogServer{DB: db})
+	catalog.RegisterCatalogServiceServer(grpcServer, &server.CatalogServer{DB: db, Redis: rdb})
 	log.Printf("[INFO] 🚀 Servicio de Catálogo iniciado en puerto %s", cfg.GRPCPort)
 	reflection.Register(grpcServer)
 
