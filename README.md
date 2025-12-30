@@ -166,6 +166,90 @@ curl -X POST http://localhost:8080/api/bid \
 
 Conéctate a `ws://localhost:8080/ws` para recibir actualizaciones en tiempo real de pujas.
 
+### Ejemplos de respuestas
+
+A continuación hay ejemplos JSON de las respuestas que devuelven los endpoints y los mensajes WebSocket, para que quede claro qué campos esperar.
+
+- **GET** `/api/products` — Lista de productos (observa `is_active` presente aunque sea `false`):
+
+```json
+[
+   {
+      "id": "1",
+      "name": "Smartphone XYZ",
+      "description": "Modelo 2025, 128GB",
+      "current_price": 250.0,
+      "is_active": true,
+      "last_bidder": "user123"
+   },
+   {
+      "id": "2",
+      "name": "Antiguo reloj",
+      "description": "Reloj de colección, sin batería",
+      "current_price": 75.5,
+      "is_active": false,
+      "last_bidder": ""
+   }
+]
+```
+
+- **GET** `/api/products/:id/bids` — Historial de pujas de un producto:
+
+```json
+{
+   "bids": [
+      {
+         "user_id": "user123",
+         "user_name": "Juan Pérez",
+         "amount": 150.0,
+         "created_at": "2025-12-30T14:23:00Z"
+      },
+      {
+         "user_id": "user456",
+         "user_name": "María López",
+         "amount": 120.0,
+         "created_at": "2025-12-30T13:50:12Z"
+      }
+   ]
+}
+```
+
+- **POST** `/api/bid` — Ejemplo de petición (ya incluido arriba) y ejemplo de respuesta del servicio de pujas:
+
+Petición (ejemplo ya en README):
+
+```json
+{
+   "product_id": "1",
+   "user_id": "user123",
+   "user_name": "Juan Pérez",
+   "amount": 150.00
+}
+```
+
+Respuesta (ejemplo):
+
+```json
+{
+   "success": true,
+   "message": "Puja aceptada",
+   "new_highest_bid": 150.0
+}
+```
+
+- **WebSocket** `/ws` — Mensajes que puedes recibir:
+
+```json
+{
+   "product_id": "1",
+   "amount": 1105,
+   "user_id": "sd123",
+   "user_name": "Felipe Perdomo"
+}
+```
+
+Estos ejemplos reflejan las estructuras definidas en los archivos protobuf y el comportamiento actual del `catalog-service` y `bidding-service`.
+
 ## 📡 APIs y Servicios
 
 ### Bidding Service (gRPC)

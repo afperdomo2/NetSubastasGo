@@ -72,9 +72,9 @@ type ProductResponse struct {
 	Id            string                 `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
 	Name          string                 `protobuf:"bytes,2,opt,name=name,proto3" json:"name,omitempty"`
 	Description   string                 `protobuf:"bytes,6,opt,name=description,proto3" json:"description,omitempty"`
-	CurrentPrice  float64                `protobuf:"fixed64,3,opt,name=current_price,json=currentPrice,proto3" json:"current_price,omitempty"`
-	IsActive      bool                   `protobuf:"varint,4,opt,name=is_active,json=isActive,proto3" json:"is_active,omitempty"`
-	LastBidder    string                 `protobuf:"bytes,5,opt,name=last_bidder,json=lastBidder,proto3" json:"last_bidder,omitempty"`
+	CurrentPrice  float64                `protobuf:"fixed64,3,opt,name=current_price,proto3" json:"current_price,omitempty"`
+	IsActive      bool                   `protobuf:"varint,4,opt,name=is_active,proto3" json:"is_active,omitempty"`
+	LastBidder    string                 `protobuf:"bytes,5,opt,name=last_bidder,proto3" json:"last_bidder,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -400,15 +400,14 @@ const file_catalog_proto_rawDesc = "" +
 	"\rcatalog.proto\x12\acatalog\"2\n" +
 	"\x11GetProductRequest\x12\x1d\n" +
 	"\n" +
-	"product_id\x18\x01 \x01(\tR\tproductId\"\xba\x01\n" +
+	"product_id\x18\x01 \x01(\tR\tproductId\"\xbd\x01\n" +
 	"\x0fProductResponse\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\tR\x02id\x12\x12\n" +
 	"\x04name\x18\x02 \x01(\tR\x04name\x12 \n" +
-	"\vdescription\x18\x06 \x01(\tR\vdescription\x12#\n" +
-	"\rcurrent_price\x18\x03 \x01(\x01R\fcurrentPrice\x12\x1b\n" +
-	"\tis_active\x18\x04 \x01(\bR\bisActive\x12\x1f\n" +
-	"\vlast_bidder\x18\x05 \x01(\tR\n" +
-	"lastBidder\"\x15\n" +
+	"\vdescription\x18\x06 \x01(\tR\vdescription\x12$\n" +
+	"\rcurrent_price\x18\x03 \x01(\x01R\rcurrent_price\x12\x1c\n" +
+	"\tis_active\x18\x04 \x01(\bR\tis_active\x12 \n" +
+	"\vlast_bidder\x18\x05 \x01(\tR\vlast_bidder\"\x15\n" +
 	"\x13ListProductsRequest\"L\n" +
 	"\x14ListProductsResponse\x124\n" +
 	"\bproducts\x18\x01 \x03(\v2\x18.catalog.ProductResponseR\bproducts\"9\n" +
@@ -427,7 +426,7 @@ const file_catalog_proto_rawDesc = "" +
 	"\n" +
 	"GetProduct\x12\x1a.catalog.GetProductRequest\x1a\x18.catalog.ProductResponse\"\x00\x12\\\n" +
 	"\x11GetProductHistory\x12!.catalog.GetProductHistoryRequest\x1a\".catalog.GetProductHistoryResponse\"\x00\x12M\n" +
-	"\fListProducts\x12\x1c.catalog.ListProductsRequest\x1a\x1d.catalog.ListProductsResponse\"\x00B/Z-github.com/afperdomo2/netsubastas/api/catalogb\x06proto3"
+	"\fListProducts\x12\x1c.catalog.ListProductsRequest\x1a\x1d.catalog.ListProductsResponse\"\x00B'Z%afperdomo2/go/netsubastas/api/catalogb\x06proto3"
 
 var (
 	file_catalog_proto_rawDescOnce sync.Once
