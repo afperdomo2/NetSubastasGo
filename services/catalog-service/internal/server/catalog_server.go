@@ -44,7 +44,7 @@ func (s *CatalogServer) ListProducts(ctx context.Context, req *catalog.ListProdu
 	var products []models.Product
 
 	// Buscamos solo los productos activos
-	if err := s.DB.Where("is_active = ?", true).Find(&products).Error; err != nil {
+	if err := s.DB.Find(&products).Error; err != nil {
 		return nil, err
 	}
 

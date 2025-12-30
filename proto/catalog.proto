@@ -24,12 +24,12 @@ message GetProductRequest {
 
 // Lo que recibimos: datos del producto
 message ProductResponse {
-  string id            = 1;
-  string name          = 2;
-  string description   = 6;
-  double current_price = 3;
-  bool   is_active     = 4;
-  string last_bidder   = 5;
+  string id            = 1 [json_name = "id"];
+  string name          = 2 [json_name = "name"];
+  string description   = 6 [json_name = "description"];
+  double current_price = 3 [json_name = "current_price"];
+  bool   is_active     = 4 [json_name = "is_active"];
+  string last_bidder   = 5 [json_name = "last_bidder"];
 }
 
 // Respuesta para listar productos

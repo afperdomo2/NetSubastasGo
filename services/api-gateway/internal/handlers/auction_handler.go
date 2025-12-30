@@ -9,6 +9,15 @@ import (
 	"github.com/gin-gonic/gin"
 )
 
+type ProductJSON struct {
+	ID           string  `json:"id"`
+	Name         string  `json:"name"`
+	Description  string  `json:"description"`
+	CurrentPrice float64 `json:"current_price"`
+	IsActive     bool    `json:"is_active"`
+	LastBidder   string  `json:"last_bidder"`
+}
+
 type AuctionHandler struct {
 	CatalogClient catalog.CatalogServiceClient
 	BiddingClient bidding.BiddingServiceClient
@@ -29,7 +38,18 @@ func (h *AuctionHandler) GetProducts(c *gin.Context) {
 		c.JSON(http.StatusInternalServerError, gin.H{"error": "Error al obtener el catálogo de productos"})
 		return
 	}
-	c.JSON(http.StatusOK, resp.Products)
+	products := make([]ProductJSON, len(resp.Products))
+	for i, p := range resp.Products {
+		products[i] = ProductJSON{
+			ID:           p.Id,
+			Name:         p.Name,
+			Description:  p.Description,
+			CurrentPrice: p.CurrentPrice,
+			IsActive:     p.IsActive,
+			LastBidder:   p.LastBidder,
+		}
+	}
+	c.JSON(http.StatusOK, products)
 }
 
 type BidRequest struct {
