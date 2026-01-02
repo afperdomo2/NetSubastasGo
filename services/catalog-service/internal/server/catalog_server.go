@@ -55,13 +55,9 @@ func (s *CatalogServer) CloseAuction(ctx context.Context, req *catalog.CloseAuct
 		return &catalog.CloseAuctionResponse{Success: false}, err
 	}
 
-	// Si ya está inactivo, devolver el estado actual
+	// Si ya está inactivo, retornar error
 	if !product.IsActive {
-		return &catalog.CloseAuctionResponse{
-			Success:    true,
-			WinnerName: product.LastBidder,
-			FinalPrice: product.CurrentPrice,
-		}, nil
+		return &catalog.CloseAuctionResponse{Success: false}, errors.New("la subasta ya está cerrada")
 	}
 
 	// Actualizar en transacción: marcar inactivo
@@ -108,13 +104,9 @@ func (s *CatalogServer) ReopenAuction(ctx context.Context, req *catalog.CloseAuc
 		return &catalog.CloseAuctionResponse{Success: false}, err
 	}
 
-	// Si ya está activo, devolver éxito
+	// Si ya está activo, retornar error
 	if product.IsActive {
-		return &catalog.CloseAuctionResponse{
-			Success:    true,
-			WinnerName: product.LastBidder,
-			FinalPrice: product.CurrentPrice,
-		}, nil
+		return &catalog.CloseAuctionResponse{Success: false}, errors.New("la subasta ya está abierta")
 	}
 
 	// Actualizar en transacción: marcar activo

@@ -239,7 +239,7 @@ Respuesta (ejemplo):
 }
 ```
 
-- **PATCH** `/api/products/:id/close` — Cerrar la subasta de un producto (ejemplo de respuesta):
+- **PATCH** `/api/products/:id/close` — Cerrar la subasta de un producto (ejemplo de respuesta exitosa):
 
 ```json
 {
@@ -249,13 +249,29 @@ Respuesta (ejemplo):
 }
 ```
 
-- **PATCH** `/api/products/:id/reopen` — Reabrir la subasta de un producto (ejemplo de respuesta):
+Si la subasta ya está cerrada, obtendras un error:
+
+```json
+{
+   "error": "la subasta ya está cerrada"
+}
+```
+
+- **PATCH** `/api/products/:id/reopen` — Reabrir la subasta de un producto (ejemplo de respuesta exitosa):
 
 ```json
 {
    "success": true,
    "winner_name": "Juan Pérez",
    "final_price": 150.0
+}
+```
+
+Si la subasta ya está abierta, obtendras un error:
+
+```json
+{
+   "error": "la subasta ya está abierta"
 }
 ```
 

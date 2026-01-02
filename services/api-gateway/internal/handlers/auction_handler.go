@@ -5,6 +5,7 @@ import (
 	"afperdomo2/go/netsubastas/api/catalog"
 	"context"
 	"net/http"
+	"strings"
 
 	"github.com/gin-gonic/gin"
 )
@@ -21,6 +22,24 @@ type ProductJSON struct {
 type AuctionHandler struct {
 	CatalogClient catalog.CatalogServiceClient
 	BiddingClient bidding.BiddingServiceClient
+}
+
+// cleanGRPCError extrae el mensaje de error limpio del error de gRPC
+func cleanGRPCError(err error) string {
+	if err == nil {
+		return ""
+	}
+	errStr := err.Error()
+	// Buscar "desc = " y extraer lo que viene después
+	if idx := strings.Index(errStr, "desc = "); idx != -1 {
+		msg := errStr[idx+7:] // 7 es la longitud de "desc = "
+		// Capitalizar la primera letra
+		if len(msg) > 0 {
+			msg = strings.ToUpper(msg[:1]) + msg[1:]
+		}
+		return msg
+	}
+	return errStr
 }
 
 // GetProducts godoc
@@ -137,7 +156,7 @@ func (h *AuctionHandler) CloseAuction(c *gin.Context) {
 
 	resp, err := h.CatalogClient.CloseAuction(context.Background(), &catalog.CloseAuctionRequest{ProductId: productID})
 	if err != nil {
-		c.JSON(http.StatusInternalServerError, gin.H{"error": "Error al cerrar la subasta"})
+		c.JSON(http.StatusBadRequest, gin.H{"error": cleanGRPCError(err)})
 		return
 	}
 
@@ -165,7 +184,7 @@ func (h *AuctionHandler) ReopenAuction(c *gin.Context) {
 
 	resp, err := h.CatalogClient.ReopenAuction(context.Background(), &catalog.CloseAuctionRequest{ProductId: productID})
 	if err != nil {
-		c.JSON(http.StatusInternalServerError, gin.H{"error": "Error al reabrir la subasta"})
+		c.JSON(http.StatusBadRequest, gin.H{"error": cleanGRPCError(err)})
 		return
 	}
 
