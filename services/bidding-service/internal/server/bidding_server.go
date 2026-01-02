@@ -5,7 +5,6 @@ import (
 	"afperdomo2/go/netsubastas/services/bidding-service/internal/client"
 	"afperdomo2/go/netsubastas/services/bidding-service/internal/kafka"
 	"context"
-	"errors"
 	"fmt"
 	"strconv"
 
@@ -25,11 +24,19 @@ func (s *BiddingServer) PlaceBid(ctx context.Context, req *bidding.BidRequest) (
 	// 1. Validar con Catalog Service (gRPC)
 	product, err := s.CatalogClient.CheckProduct(req.GetProductId())
 	if err != nil {
-		return nil, errors.New("El producto no existe o el servicio de catálogo no está disponible")
+		return &bidding.BidResponse{
+			Success:       false,
+			Message:       "Producto no encontrado",
+			NewHighestBid: 0,
+		}, nil
 	}
 
 	if !product.IsActive {
-		return nil, errors.New("No se pueden realizar pujas en un producto inactivo")
+		return &bidding.BidResponse{
+			Success:       false,
+			Message:       "No se pueden realizar pujas en un producto inactivo",
+			NewHighestBid: 0,
+		}, nil
 	}
 
 	// 2. Validar y guardar la puja en Redis
