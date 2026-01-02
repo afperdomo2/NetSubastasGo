@@ -536,13 +536,14 @@ const file_catalog_proto_rawDesc = "" +
 	"\vwinner_name\x18\x02 \x01(\tR\n" +
 	"winnerName\x12\x1f\n" +
 	"\vfinal_price\x18\x03 \x01(\x01R\n" +
-	"finalPrice2\xd2\x02\n" +
+	"finalPrice2\xa2\x03\n" +
 	"\x0eCatalogService\x12D\n" +
 	"\n" +
 	"GetProduct\x12\x1a.catalog.GetProductRequest\x1a\x18.catalog.ProductResponse\"\x00\x12\\\n" +
 	"\x11GetProductHistory\x12!.catalog.GetProductHistoryRequest\x1a\".catalog.GetProductHistoryResponse\"\x00\x12M\n" +
 	"\fListProducts\x12\x1c.catalog.ListProductsRequest\x1a\x1d.catalog.ListProductsResponse\"\x00\x12M\n" +
-	"\fCloseAuction\x12\x1c.catalog.CloseAuctionRequest\x1a\x1d.catalog.CloseAuctionResponse\"\x00B'Z%afperdomo2/go/netsubastas/api/catalogb\x06proto3"
+	"\fCloseAuction\x12\x1c.catalog.CloseAuctionRequest\x1a\x1d.catalog.CloseAuctionResponse\"\x00\x12N\n" +
+	"\rReopenAuction\x12\x1c.catalog.CloseAuctionRequest\x1a\x1d.catalog.CloseAuctionResponse\"\x00B'Z%afperdomo2/go/netsubastas/api/catalogb\x06proto3"
 
 var (
 	file_catalog_proto_rawDescOnce sync.Once
@@ -575,12 +576,14 @@ var file_catalog_proto_depIdxs = []int32{
 	4, // 3: catalog.CatalogService.GetProductHistory:input_type -> catalog.GetProductHistoryRequest
 	2, // 4: catalog.CatalogService.ListProducts:input_type -> catalog.ListProductsRequest
 	7, // 5: catalog.CatalogService.CloseAuction:input_type -> catalog.CloseAuctionRequest
-	1, // 6: catalog.CatalogService.GetProduct:output_type -> catalog.ProductResponse
-	5, // 7: catalog.CatalogService.GetProductHistory:output_type -> catalog.GetProductHistoryResponse
-	3, // 8: catalog.CatalogService.ListProducts:output_type -> catalog.ListProductsResponse
-	8, // 9: catalog.CatalogService.CloseAuction:output_type -> catalog.CloseAuctionResponse
-	6, // [6:10] is the sub-list for method output_type
-	2, // [2:6] is the sub-list for method input_type
+	7, // 6: catalog.CatalogService.ReopenAuction:input_type -> catalog.CloseAuctionRequest
+	1, // 7: catalog.CatalogService.GetProduct:output_type -> catalog.ProductResponse
+	5, // 8: catalog.CatalogService.GetProductHistory:output_type -> catalog.GetProductHistoryResponse
+	3, // 9: catalog.CatalogService.ListProducts:output_type -> catalog.ListProductsResponse
+	8, // 10: catalog.CatalogService.CloseAuction:output_type -> catalog.CloseAuctionResponse
+	8, // 11: catalog.CatalogService.ReopenAuction:output_type -> catalog.CloseAuctionResponse
+	7, // [7:12] is the sub-list for method output_type
+	2, // [2:7] is the sub-list for method input_type
 	2, // [2:2] is the sub-list for extension type_name
 	2, // [2:2] is the sub-list for extension extendee
 	0, // [0:2] is the sub-list for field type_name

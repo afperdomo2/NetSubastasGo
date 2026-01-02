@@ -18,6 +18,9 @@ service CatalogService {
 
   // Función para cerrar una subasta
   rpc CloseAuction(CloseAuctionRequest) returns (CloseAuctionResponse) {}
+
+  // Función para reabrir una subasta
+  rpc ReopenAuction(CloseAuctionRequest) returns (CloseAuctionResponse) {}
 }
 
 // Lo que enviamos: solo el ID del producto

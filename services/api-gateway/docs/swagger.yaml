@@ -199,4 +199,37 @@ paths:
       summary: Cerrar subasta
       tags:
       - products
+  /api/products/{id}/reopen:
+    patch:
+      consumes:
+      - application/json
+      description: Reabre la subasta de un producto (se podrán enviar nuevas pujas)
+      parameters:
+      - description: ID del producto
+        in: path
+        name: id
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/catalog.CloseAuctionResponse'
+        "400":
+          description: Bad Request
+          schema:
+            additionalProperties:
+              type: string
+            type: object
+        "500":
+          description: Internal Server Error
+          schema:
+            additionalProperties:
+              type: string
+            type: object
+      summary: Reabrir subasta
+      tags:
+      - products
 swagger: "2.0"

@@ -147,6 +147,8 @@ NetSubastasGo/
 | GET | `/api/products` | Lista todos los productos |
 | GET | `/api/products/:id/bids` | Historial de pujas de un producto |
 | POST | `/api/bid` | Enviar una puja |
+| PATCH | `/api/products/:id/close` | Cerrar la subasta de un producto |
+| PATCH | `/api/products/:id/reopen` | Reabrir la subasta de un producto |
 | WS | `/ws` | Conexión WebSocket para actualizaciones en tiempo real |
 
 ### Ejemplo de Puja
@@ -247,14 +249,53 @@ Respuesta (ejemplo):
 }
 ```
 
-- **WebSocket** `/ws` — Mensajes que puedes recibir:
+- **PATCH** `/api/products/:id/reopen` — Reabrir la subasta de un producto (ejemplo de respuesta):
 
 ```json
 {
+   "success": true,
+   "winner_name": "Juan Pérez",
+   "final_price": 150.0
+}
+```
+
+- **WebSocket** `/ws` — Mensajes que puedes recibir (ejemplos de eventos):
+
+Evento cuando se realiza una puja:
+
+```json
+{
+   "event": "bid_placed",
    "product_id": "1",
-   "amount": 1105,
-   "user_id": "sd123",
-   "user_name": "Felipe Perdomo"
+   "new_highest_bid": 150.0,
+   "user": {
+      "id": "user123",
+      "name": "Juan Pérez"
+   },
+   "timestamp": "2025-12-30T14:23:00Z"
+}
+```
+
+Evento cuando se cierra una subasta:
+
+```json
+{
+   "event": "auction_closed",
+   "product_id": "1",
+   "winner_name": "Juan Pérez",
+   "final_price": 150.0,
+   "timestamp": "2025-12-30T14:25:00Z"
+}
+```
+
+Evento cuando se reabre una subasta:
+
+```json
+{
+   "event": "auction_reopened",
+   "product_id": "1",
+   "current_price": 150.0,
+   "timestamp": "2025-12-30T14:30:00Z"
 }
 ```
 
@@ -271,6 +312,8 @@ Estos ejemplos reflejan las estructuras definidas en los archivos protobuf y el 
 - **GetProduct**: Obtiene detalles de un producto.
 - **ListProducts**: Lista todos los productos disponibles.
 - **GetProductHistory**: Historial de pujas de un producto.
+- **CloseAuction**: Cierra una subasta (marca producto como inactivo).
+- **ReopenAuction**: Reabre una subasta (marca producto como activo).
 
 ### API Gateway (REST + WS)
 

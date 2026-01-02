@@ -23,6 +23,7 @@ const (
 	CatalogService_GetProductHistory_FullMethodName = "/catalog.CatalogService/GetProductHistory"
 	CatalogService_ListProducts_FullMethodName      = "/catalog.CatalogService/ListProducts"
 	CatalogService_CloseAuction_FullMethodName      = "/catalog.CatalogService/CloseAuction"
+	CatalogService_ReopenAuction_FullMethodName     = "/catalog.CatalogService/ReopenAuction"
 )
 
 // CatalogServiceClient is the client API for CatalogService service.
@@ -39,6 +40,8 @@ type CatalogServiceClient interface {
 	ListProducts(ctx context.Context, in *ListProductsRequest, opts ...grpc.CallOption) (*ListProductsResponse, error)
 	// Función para cerrar una subasta
 	CloseAuction(ctx context.Context, in *CloseAuctionRequest, opts ...grpc.CallOption) (*CloseAuctionResponse, error)
+	// Función para reabrir una subasta
+	ReopenAuction(ctx context.Context, in *CloseAuctionRequest, opts ...grpc.CallOption) (*CloseAuctionResponse, error)
 }
 
 type catalogServiceClient struct {
@@ -89,6 +92,16 @@ func (c *catalogServiceClient) CloseAuction(ctx context.Context, in *CloseAuctio
 	return out, nil
 }
 
+func (c *catalogServiceClient) ReopenAuction(ctx context.Context, in *CloseAuctionRequest, opts ...grpc.CallOption) (*CloseAuctionResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(CloseAuctionResponse)
+	err := c.cc.Invoke(ctx, CatalogService_ReopenAuction_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
 // CatalogServiceServer is the server API for CatalogService service.
 // All implementations must embed UnimplementedCatalogServiceServer
 // for forward compatibility.
@@ -103,6 +116,8 @@ type CatalogServiceServer interface {
 	ListProducts(context.Context, *ListProductsRequest) (*ListProductsResponse, error)
 	// Función para cerrar una subasta
 	CloseAuction(context.Context, *CloseAuctionRequest) (*CloseAuctionResponse, error)
+	// Función para reabrir una subasta
+	ReopenAuction(context.Context, *CloseAuctionRequest) (*CloseAuctionResponse, error)
 	mustEmbedUnimplementedCatalogServiceServer()
 }
 
@@ -124,6 +139,9 @@ func (UnimplementedCatalogServiceServer) ListProducts(context.Context, *ListProd
 }
 func (UnimplementedCatalogServiceServer) CloseAuction(context.Context, *CloseAuctionRequest) (*CloseAuctionResponse, error) {
 	return nil, status.Error(codes.Unimplemented, "method CloseAuction not implemented")
+}
+func (UnimplementedCatalogServiceServer) ReopenAuction(context.Context, *CloseAuctionRequest) (*CloseAuctionResponse, error) {
+	return nil, status.Error(codes.Unimplemented, "method ReopenAuction not implemented")
 }
 func (UnimplementedCatalogServiceServer) mustEmbedUnimplementedCatalogServiceServer() {}
 func (UnimplementedCatalogServiceServer) testEmbeddedByValue()                        {}
@@ -218,6 +236,24 @@ func _CatalogService_CloseAuction_Handler(srv interface{}, ctx context.Context, 
 	return interceptor(ctx, in, info, handler)
 }
 
+func _CatalogService_ReopenAuction_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(CloseAuctionRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(CatalogServiceServer).ReopenAuction(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: CatalogService_ReopenAuction_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(CatalogServiceServer).ReopenAuction(ctx, req.(*CloseAuctionRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
 // CatalogService_ServiceDesc is the grpc.ServiceDesc for CatalogService service.
 // It's only intended for direct use with grpc.RegisterService,
 // and not to be introspected or modified (even as a copy)
@@ -240,6 +276,10 @@ var CatalogService_ServiceDesc = grpc.ServiceDesc{
 		{
 			MethodName: "CloseAuction",
 			Handler:    _CatalogService_CloseAuction_Handler,
+		},
+		{
+			MethodName: "ReopenAuction",
+			Handler:    _CatalogService_ReopenAuction_Handler,
 		},
 	},
 	Streams:  []grpc.StreamDesc{},

@@ -96,6 +96,58 @@ func (s *CatalogServer) CloseAuction(ctx context.Context, req *catalog.CloseAuct
 	}, nil
 }
 
+// ReopenAuction reabre la subasta de un producto: marca como activo.
+func (s *CatalogServer) ReopenAuction(ctx context.Context, req *catalog.CloseAuctionRequest) (*catalog.CloseAuctionResponse, error) {
+	var product models.Product
+
+	// Buscar el producto
+	if err := s.DB.First(&product, req.GetProductId()).Error; err != nil {
+		if errors.Is(err, gorm.ErrRecordNotFound) {
+			return &catalog.CloseAuctionResponse{Success: false}, errors.New("producto no encontrado")
+		}
+		return &catalog.CloseAuctionResponse{Success: false}, err
+	}
+
+	// Si ya está activo, devolver éxito
+	if product.IsActive {
+		return &catalog.CloseAuctionResponse{
+			Success:    true,
+			WinnerName: product.LastBidder,
+			FinalPrice: product.CurrentPrice,
+		}, nil
+	}
+
+	// Actualizar en transacción: marcar activo
+	err := s.DB.Transaction(func(tx *gorm.DB) error {
+		if err := tx.Model(&models.Product{}).Where("id = ?", req.GetProductId()).Update("is_active", true).Error; err != nil {
+			return err
+		}
+		return nil
+	})
+	if err != nil {
+		return &catalog.CloseAuctionResponse{Success: false}, err
+	}
+
+	// Publicar evento de reapertura en Redis
+	if s.Redis != nil {
+		payload := map[string]any{
+			"event":         "auction_reopened",
+			"product_id":    req.GetProductId(),
+			"current_price": product.CurrentPrice,
+			"timestamp":     time.Now().UTC().Format(time.RFC3339),
+		}
+		if b, err := json.Marshal(payload); err == nil {
+			s.Redis.Publish(context.Background(), "auction_updates", b)
+		}
+	}
+
+	return &catalog.CloseAuctionResponse{
+		Success:    true,
+		WinnerName: product.LastBidder,
+		FinalPrice: product.CurrentPrice,
+	}, nil
+}
+
 // Implementación de ListProducts
 func (s *CatalogServer) ListProducts(ctx context.Context, req *catalog.ListProductsRequest) (*catalog.ListProductsResponse, error) {
 	var products []models.Product

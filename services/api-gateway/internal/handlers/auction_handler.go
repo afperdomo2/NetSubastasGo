@@ -148,3 +148,31 @@ func (h *AuctionHandler) CloseAuction(c *gin.Context) {
 
 	c.JSON(http.StatusOK, resp)
 }
+
+// ReopenAuction godoc
+// @Summary      Reabrir subasta
+// @Description  Reabre la subasta de un producto (se podrán enviar nuevas pujas)
+// @Tags         products
+// @Accept       json
+// @Produce      json
+// @Param        id   path      string  true  "ID del producto"
+// @Success      200  {object}  catalog.CloseAuctionResponse
+// @Failure      400  {object}  map[string]string
+// @Failure      500  {object}  map[string]string
+// @Router       /api/products/{id}/reopen [patch]
+func (h *AuctionHandler) ReopenAuction(c *gin.Context) {
+	productID := c.Param("id")
+
+	resp, err := h.CatalogClient.ReopenAuction(context.Background(), &catalog.CloseAuctionRequest{ProductId: productID})
+	if err != nil {
+		c.JSON(http.StatusInternalServerError, gin.H{"error": "Error al reabrir la subasta"})
+		return
+	}
+
+	if !resp.Success {
+		c.JSON(http.StatusBadRequest, gin.H{"error": "No se pudo reabrir la subasta"})
+		return
+	}
+
+	c.JSON(http.StatusOK, resp)
+}
