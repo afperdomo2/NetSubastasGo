@@ -5,7 +5,8 @@ Un sistema de subastas en tiempo real construido con **Go** y arquitectura de mi
 ## 📋 Tabla de Contenidos
 
 - [🏗️ Arquitectura](#-arquitectura)
-- [🛠️ Tecnologías](#️-tecnologías)
+- [�️ Variables de Entorno](#-variables-de-entorno)
+- [�🛠️ Tecnologías](#️-tecnologías)
 - [📁 Estructura del Proyecto](#-estructura-del-proyecto)
 - [🔧 Instalación y Configuración](#-instalación-y-configuración)
 - [🚀 Uso](#-uso)
@@ -30,6 +31,42 @@ NetSubastasGo sigue una arquitectura de **microservicios** desacoplada, con comu
 4. Evento se publica en Kafka.
 5. Catalog Service consume evento y actualiza base de datos.
 6. Actualizaciones se propagan vía WebSockets a clientes conectados.
+
+## 🛡️ Variables de Entorno
+
+Cada microservicio depende de un conjunto de variables de entorno para su configuración. Los ejemplos están disponibles en `services/<servicename>/.env.example`. Copia el archivo de ejemplo a `.env` usando el script `scripts/create_env.sh` (ver más abajo) o manualmente.
+
+### API Gateway
+
+- `PORT`: Puerto HTTP donde escucha el gateway (ej. `8080`).
+- `CATALOG_SERVICE_ADDR`: Dirección gRPC del catalog service (`localhost:50051`).
+- `BIDDING_SERVICE_ADDR`: Dirección gRPC del bidding service (`localhost:50052`).
+- `REDIS_ADDR`: Dirección de Redis (`localhost:6379`).
+- `REDIS_PASSWORD`: Contraseña de Redis.
+
+### Bidding Service
+
+- `GRPC_PORT`: Puerto gRPC (ej. `50052`).
+- `CATALOG_SERVICE_ADDR`: Dirección del catalog service gRPC.
+- `REDIS_ADDR`: Dirección de Redis.
+- `REDIS_PASSWORD`: Contraseña de Redis.
+- `KAFKA_BROKERS`: Lista de brokers Kafka (`localhost:9092`).
+
+### Catalog Service
+
+- `DB_HOST`: Host de PostgreSQL.
+- `DB_USER`: Usuario de base de datos.
+- `DB_PASSWORD`: Contraseña de la base de datos.
+- `DB_NAME`: Nombre de la base de datos.
+- `DB_PORT`: Puerto de PostgreSQL (ej. `5434`).
+- `GRPC_PORT`: Puerto gRPC (ej. `50051`).
+- `REDIS_ADDR`: Dirección de Redis.
+- `REDIS_PASSWORD`: Contraseña de Redis.
+- `KAFKA_BROKERS`: Lista de brokers Kafka (`localhost:9093`).
+
+> 💡 El cargador de configuración de cada servicio usa `github.com/joho/godotenv`
+> para leer automáticamente `.env` si existe. Si alguna variable crítica no se
+define, el servicio fallará al inicio con un mensaje de error.
 
 ## 🛠️ Tecnologías
 

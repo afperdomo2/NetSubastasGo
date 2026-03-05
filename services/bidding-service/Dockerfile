@@ -29,8 +29,8 @@ WORKDIR /root/
 # Copy the binary from builder
 COPY --from=builder /app/services/bidding-service/main .
 
-# Copy the .env file
-COPY --from=builder /app/services/bidding-service/.env ./.env
+# Copy the .env file # NOTE: Comentado para docker-compose.dev.yml (ya vienen cargadas las variables de entorno)
+# COPY --from=builder /app/services/bidding-service/.env ./.env
 
 # Expose port
 EXPOSE 50052
